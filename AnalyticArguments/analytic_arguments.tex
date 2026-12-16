@@ -1,0 +1,863 @@
+\documentclass[reqno,a4paper,11pt]{amsart}
+\addtolength{\hoffset}{-0.6cm}
+\addtolength{\textwidth}{1.2cm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The Thomson problem for seventeen points},pdfsubject={Analytic arguments and finite certificates}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{certificate}[theorem]{Certificate}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\X}{X_*}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\e}{\varepsilon}
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+
+\begin{document}
+\title[The Thomson problem for seventeen points]{The Thomson problem for seventeen points\\
+\large Analytic arguments and finite certificates}
+\date{December 2026}
+\begin{abstract}
+We give a computer-assisted proof that the Coulomb energy of seventeen points on the unit sphere has a unique minimizer up to orthogonal transformations and relabelling. The points are two poles and three regular pentagons. A strictly convex scalar problem determines their heights. At a contact threshold of $33/100$ the equations of equilibrium force a plane graph with only triangular and quadrilateral faces. Using the rank of the Gram matrix reduces the number of labelled energy comparisons. The surviving graphs have forty common edges. We handle them by a stationary inequality with a quadratic error term and by sharing subdivisions among all possible choices of a largest diagonal.
+\end{abstract}
+\maketitle
+
+\section{The theorem}\label{sec:theorem}
+For distinct points of the unit sphere $\Sph^2\subset\R^3$ put
+\[
+ t_{ij}=x_i\cdot x_j,\qquad f(t)=(2-2t)^{-1/2},\qquad
+ E(X)=\sum_{i<j} f(t_{ij}).
+\]
+We use the labels $0,\ldots,16$. A congruence consists of a single orthogonal transformation and a permutation of the labels. For $-1<h<1$ put
+\[
+ R(h,\phi)=\left\{ \left(\sqrt{1-h^2}\cos\theta_j,
+            \sqrt{1-h^2}\sin\theta_j,h\right):
+       \theta_j=\phi+2\pi j/5,\quad 0\le j<5\right\}.
+\]
+Write $X(h)$ for the configuration
+\[
+ \{e_3,-e_3\}\ \cup R(h,0)\ \cup R(-h,0)\ \cup R(0,\pi/5).
+\]
+Let $H$ and $E_0$ be the terminating decimals below. In each case concatenate the two rows of digits.
+\begingroup\small
+\[
+\begin{aligned}
+H &=0.60955759905548077721143918615883496112699926270501\\[-2pt]
+  &\phantom{=0.}562746609554350976018193881775604959487283830663489325383,\\
+E_0&=106.05040482861870476972395936228049098212702274262554\\[-2pt]
+  &\phantom{=106.}77361700844476932388188128570602309283063754906917 .
+\end{aligned}
+\]
+\endgroup
+\begin{theorem}\label{thm:main}
+There is a unique critical point $h_*$ of $h\mapsto E(X(h))$ in $(0,1)$, and
+\[
+ H<h_*<H+3\cdot10^{-107},\qquad
+ E_0<E(X(h_*))<E_0+10^{-100}.
+\]
+Every set of seventeen distinct points of $\Sph^2$ has energy at least $E(X(h_*))$. Equality holds exactly for the configurations congruent to $\X=X(h_*)$. The orthogonal symmetry group is $D_{5h}$ of order $20$. The convex hull has $45$ edges and $30$ triangular faces.
+\end{theorem}
+
+\subsection*{Strategy}
+Take an arbitrary global minimizer, which exists by compactness when collisions are assigned infinite energy. It has distinct points. We use its stationarity throughout. A local estimate near a reference matrix gives uniqueness once we have localized its inner products. Most of the proof consists of forcing this localization without presupposing a symmetry.
+
+We draw a contact whenever $t_{ij}\ge .33$. The first reduction bounds the degrees, rules out crossings and excludes faces with five or more sides. Of particular use are the degree sum at the ends of a pair, the number of common neighbours and whether the pair itself is an edge. A single inequality in their multiplicities can exclude many graphs at once. We strengthen one such inequality by keeping the constraint that the Gram matrix has rank at most three. We then compare energies on labelled intervals.
+
+This leaves $33$ graphs, each containing the same $40$ edges. Their other edges are diagonals of five quadrilaterals. When all ten diagonal products are at most $.40$, one inequality works for all $33$ graphs. Otherwise choose a largest diagonal. We eliminate some choices directly, and group the others by the original graph so that several choices can share the same tree. Sections~\ref{sec:diagonal}--\ref{sec:end} justify this last step, including ties.
+
+\subsection*{Finite assertions}
+A statement headed \emph{Certificate} identifies a computer-assisted step. We give its hypotheses and the inequalities tested. The directories named in the text are relative to \file{Certificates/}. Source paths prefixed by \file{Reference/} refer to the checkers. The command \file{bash Certificates/verify.sh 18} stages the inputs and runs all the checks. The attached logs record a run. All finite decimal cutoffs are exact rationals.
+
+\section{The ring family and the reference}\label{sec:rings}
+Use the following names, with the column number $j$ taken modulo five.
+\[
+\begin{array}{c|rrrrr|c|c}
+ &0&1&2&3&4&\text{height}&\text{longitude}\\ \hline
+ U_j&15&14&1&8&16&h&2\pi j/5\\
+ L_j&13&12&0&11&10&-h&2\pi j/5\\
+ M_j&6&7&2&3&9&0&(2j+1)\pi/5
+\end{array}
+\]
+The pole labels $P_+,P_-$ are $4,5$. Below these names will also refer to the labels of an unknown configuration, with no shape assumed.
+
+Put $z=h^2$, $c_1=(\sqrt5-1)/4$, $c_2=-(1+\sqrt5)/4$,
+$A_0=5(f(c_1)+f(c_2))$ and $D=(-c_2,-c_2,-c_1,-c_1,-1)$.
+Counting pairs by their rings gives
+\begin{align*}
+ \mathcal E(z)=E(X(\sqrt z))
+  ={}&\tfrac12+10 f(0)+A_0+10(f(\sqrt z)+f(-\sqrt z))
+            +\frac{2A_0}{\sqrt{1-z}}\\
+     &+5f(1-2z)+10\sum_{i=1}^2 f(c_i-(1+c_i)z)
+                +10\sum_{d\in D}f(d\sqrt{1-z}).
+\end{align*}
+In particular the second line accounts for $25$ pairs between the outer rings and $50$ between those rings and the equator.
+
+\begin{lemma}
+If a finite list in $[-1,1]$ has $\sum d=\sum d^3=0$ and at least one entry is nonzero, then $F(u)=\sum_d f(d\sqrt u)$ is strictly convex for $0<u<1$.
+\end{lemma}
+\begin{proof}
+With $q(v)=(5v-2)(2-2v)^{-5/2}$ we have
+\[
+ 4u^{3/2}F''(u)=\sum_d d\,q(d\sqrt u),\qquad
+ q'(v)=15v(2-2v)^{-7/2}.
+\]
+The derivative of $q(v)-q(0)-15v^2/2^{9/2}$ is positive on either side of zero. Thus this difference has the sign of $v$. Subtract the constant and quadratic terms in the sum using the two vanishing moments. Every remaining term with $d\ne0$ is positive.
+\end{proof}
+The lists $D$ and $(1,-1)$ satisfy the hypotheses by the first and third cosine harmonics. The other nonconstant terms of $\mathcal E$ are convex. Since $\mathcal E$ tends to infinity at both endpoints, the critical point exists and is unique.
+
+Write $P$ for the matrix obtained by normalizing the integer rows of \file{Candidate/reference.txt} separately, and $g(X)=(t_{ij})_{i<j}\in\R^{136}$. Set
+\[
+ U=106.050404829,\qquad a=.33,\qquad b=.734 .
+\]
+
+\begin{certificate}\label{cert:upper}
+The derivatives of $E(X(h))$ at $H$ and $H+3\cdot10^{-107}$ are respectively negative and positive. Throughout that interval $E_0<E(X(h))<E_0+10^{-100}<U$ and
+$\|g(X(h))-g(P)\|_\infty<10^{-103}$.
+\end{certificate}
+The test in \file{Reference/day/rings.py} uses the ten cosines at multiples of $\pi/5$ and the derivative $f'=f^3$. For example, the product between points of heights $u,v$ and radii $r,s$ is $uv+rs\cos(\theta_i-\theta_j)$. The program differentiates the heights and radii, then sums over the $136$ pairs. It encloses positive square roots by integer squaring with denominator $10^{140}$. An additional test in \file{Reference/candidate/upper.py} checks $E(P)<U$ directly.
+
+The configuration $\X$ is stationary for arbitrary tangential variations. Meridian reflection eliminates the azimuthal derivative at each outer point. The derivative in $h$ is ten times the remaining derivative at a single outer point, by rotation and equatorial reflection. The gradient at either pole is fixed by a nontrivial rotation. Vertical and equatorial reflection at each middle point eliminate both tangent components. This proves stationarity.
+
+For any global minimizer $Y$ the bound $E(Y)<U$ and the force equations
+\begin{equation}\label{eq:force}
+ \sum_{j\ne i} f'(t_{ij})(y_j-t_{ij}y_i)=0
+\end{equation}
+are now available. Henceforth products refer to the configuration under consideration.
+
+\section{A uniform local comparison}\label{sec:local}
+Matrices of points have the points as rows. Give a vectorized matrix the Euclidean norm, equivalently the Frobenius norm. We will apply the comparison at the exact stationary configuration $\X$. The interval calculation is centred at the rationally specified reference $P$.
+
+\subsection{Alignment}
+Align $Y$ to $X$ by maximizing $\tr(X^TY)$ over orthogonal transformations of $Y$. By the singular value decomposition $S=X^TY$ is then symmetric positive semidefinite. Write
+\[
+ R=X^TX,\quad T=S-R,\quad M=(Y-X)^T(Y-X),
+\]
+\[
+ d_i=y_i-x_i,\quad D_i=|d_i|^2,\quad D=\sum_i D_i.
+\]
+Write $d$ for the stacked displacement. In particular $\sum_i x_i\times d_i=0$. For $\delta=\|g(Y)-g(X)\|_2$,
+\begin{align}
+ 2\delta^2
+  &=2\tr(MR)+2\tr(T^2)+4\tr(MT)+\tr(M^2)\notag\\
+  &=\tr\left((M+4T/3)^2+2T^2/9+4MS/3+2MR/3\right).\label{eq:align}
+\end{align}
+Indeed the left side is the squared Frobenius norm of $YY^T-XX^T$. If $R\succeq\rho I$, then
+\begin{equation}\label{eq:frame}
+ D\le 3\delta^2/\rho,\qquad
+ \delta^2=\tr(MR)+\|T+M\|_F^2-\|M\|_F^2/2\ \ge D(\rho-D/2).
+\end{equation}
+
+\subsection{The energy difference}
+For a pair write $s=x_i\cdot x_j$, $u=|x_i-x_j|$, $v=|y_i-y_j|$,
+\[
+ L=x_i\cdot d_j+x_j\cdot d_i,\qquad q=d_i\cdot d_j,\qquad
+ z=L/u^2,\qquad w=q/u^2 .
+\]
+Then $v^2/u^2=1-2(z+w)$. For $h\ge0$ the inequality $1/v\ge(3h-v^2h^3)/2$ follows from $(vh-1)^2(vh+2)\ge0$. Use $h=(1+z)/u$. When $u^2>.38$ and $\sqrt D\le r=.024$, we have $|L|\le\sqrt{2D}$ and $|z|<1/2$. Expanding gives
+\[
+ \frac uv\ge 1+z+w+\tfrac32z^2+3zw+\tfrac52 z^3+z^4+(3+z)z^2w .
+\]
+The last two terms are at least $-49w^2/16$ by completing the square in $z^2$. Since $\sum_{i<j}q^2\le D^2/2$, the total loss after dividing by $u$ is at most $49 b_5 D^2/32$, where $b_5\ge\max_{i<j}u_{ij}^{-5}$.
+
+Define $Vd=(x_i\cdot d_i)_i$, $J=I-V^TV$, $Wd=\sum_i x_i\times d_i$. Let $G$ be the tangential gradient at $X$, and define the symmetric matrix $A$ by
+\[
+ d^TAd=\sum_{i<j}\left[u^{-3}\{q-\tfrac{s}{2}(D_i+D_j)\}
+                      +\tfrac32u^{-5}L^2\right].
+\]
+Since $Vd=-D_\bullet/2$ with $D_\bullet=(D_i)_i$, the terms through quadratic order in $d$ in the preceding lower bound sum to $G\cdot d+d^TAd$. Split $d=Jd-V^TD_\bullet/2$. Set
+\[
+ B=JAJ+kV^TV+10W^TW-\mu I
+\]
+and specify the symmetric cubic tensor $C$ by
+\[
+ C[d,d,d]=\sum_{i<j}\left(3u^{-5}Lq+\tfrac52u^{-7}L^3\right)
+                    -D_\bullet^T VAJd .
+\]
+The last term is the cross term of $d^TAd$. If $VAV^T\succ \ell I$ and $k>\ell$, the radial term is at least $\ell\|D_\bullet\|^2/4$. Using $Wd=0$ now gives
+\begin{equation}\label{eq:cubic}
+ E(Y)-E(X)\ge G\cdot d+d^TBd+C[d,d,d]+(\mu-KD)D,\quad
+ K=\tfrac{k-\ell}{4}+\tfrac{49b_5}{32}.
+\end{equation}
+
+\begin{certificate}\label{cert:local}
+For all matrices of unit rows within $10^{-43}$ coordinatewise of $P$, put
+\[
+ \rho=17/3-1/2,\quad k=4,\quad\ell=-2,\quad \mu=.0032,\quad\sigma=40 .
+\]
+Then $R\succ\rho I$, $u_{ij}^2>.38$, $VAV^T\succ\ell I$, $B\succ0$, $\mu-Kr^2>10^{-6}$ and
+\[
+ \left(\tr(B^{-1}C_iB^{-1}C_j)\right)_{1\le i,j\le51}\prec \sigma^2 I ,
+\]
+where $C_i$ are the matrix slices of $C$. Also $P^TP\succ5.64 I$.
+\end{certificate}
+The check in \file{Reference/candidate/local.py} uses $420$-bit Arb enclosures and positive pivots in symmetric elimination. It first normalizes the integer rows and then expands each coordinate by $10^{-43}$. The last frame test, in \file{Reference/remaining/distance.py}, is rational since normalization cancels in each row outer product.
+
+The squared Frobenius norm of $B^{-1/2}(\sum_i d_i C_i) B^{-1/2}$, now using scalar coordinates of $d$, is bounded by $\sigma^2 D$. Its operator norm is at most its Frobenius norm. Hence $|C[d,d,d]|\le\sigma\sqrt D\,d^TBd$. Since $\sigma r=.96<1$, at a stationary base $X$ inequality~\eqref{eq:cubic} gives $E(Y)-E(X)\ge 10^{-6}D$ for $\sqrt D\le r$.
+
+\begin{lemma}\label{lem:local}
+If a global minimizer $Y$ has $\|g(Y)-g(P)\|_2<.009$, it is congruent to $\X$.
+\end{lemma}
+\begin{proof}
+Certificate~\ref{cert:upper} and \eqref{eq:frame} at $P$ put a suitable orthogonal image of $\X$ within $10^{-100}$ of $P$ in Frobenius norm. Thus this stationary base satisfies Certificate~\ref{cert:local}. The distance between $g(Y)$ and $g(\X)$ is less than $.010$. The first inequality of \eqref{eq:frame} at $\X$ gives $\sqrt D<.024$ after alignment. Minimality and the strict comparison force $D=0$.
+\end{proof}
+
+\section{Positive kernels and polynomial bounds}\label{sec:positive}
+We recall the ingredients of the energy bounds used in the certificates. They are variants of the two- and three-point methods in \cite{cw,n15,n16}. The indices in the matrices may distinguish all labels or only classes of labels.
+
+\subsection{Two points}
+Write $P_\ell$ for the Legendre polynomial with $P_\ell(1)=1$. By the spherical harmonic addition formula $\big(P_\ell(t_{ij})\big)_{ij}$ is positive semidefinite. For any positive semidefinite $Z_\ell$ this gives
+\begin{equation}\label{eq:leg}
+ \tr Z_\ell+2\sum_{i<j}(Z_\ell)_{ij}P_\ell(t_{ij})\ge0 .
+\end{equation}
+A matrix on classes is lifted by replacing each entry with the corresponding constant block. This preserves positive semidefiniteness.
+
+\subsection{Three points}
+At a root $i$ let $\zeta_i(j)$ be the complex coordinate of the orthogonal projection of $x_j$ onto the tangent plane at $x_i$ in an orthonormal frame. For $u=t_{ij}, v=t_{ik}, w=t_{jk}$ put $Q_m=\Re((\overline{\zeta_i(j)}\zeta_i(k))^m)$. Then
+\[
+ Q_0=1,\quad Q_1=w-uv,\quad
+ Q_{m+1}=2Q_1Q_m-(1-u^2)(1-v^2)Q_{m-1}.
+\]
+For real radial columns $\phi_{im}(j,u)$, and constant columns $\rho_{im}$ vanishing unless $m=0$, take positive semidefinite real forms $F_{im}$ on
+\[
+ S_{im}=\rho_{im}+\sum_{j\ne i}\phi_{im}(j,t_{ij})\zeta_i(j)^m .
+\]
+Expanding $S_{im}^*F_{im}S_{im}$ gives a constant, terms on pairs and the following term at root $i$ of each distinct triple,
+\[
+ 2 Q_m(u,v,w)\phi_{im}(j,u)^T F_{im}\phi_{im}(k,v).
+\]
+Indicators of classes or contacts may occur in the columns. Thus the same identity can distinguish different contact patterns.
+
+At a stationary configuration we may add with either sign the real part of the force \eqref{eq:force} in the tangent frame times
+$\sum_{j\ne i}\lambda_{ij}(t_{ij})\overline{\zeta_i(j)}$. The mixed term for a distinct triple is
+\[
+ (w-uv)\big(\lambda_{ij}(u) f'(v)+\lambda_{ik}(v) f'(u)\big).
+\]
+The coincident term uses $(1-u^2)f'(u)=(1+u)f(u)/2$. The expressions involve at most three points. No equality of the forces of different points is required.
+
+\subsection{Sharing a pair among its triples}
+Here is the accounting for the labelled comparisons. Allocate to each pair $ij$ a potential $e_{ij}$ and shares $p_{ij}^k$ over its fifteen third labels. Let $R_{ij}$ be the pair terms in the root squares, summed over both orientations. These include $(1-u^2)^m\phi^TF\phi$ and $2\rho^TF\phi$ at order zero for the cross term. Put $C_0=\sum_{im}\rho_{im}^TF_{im}\rho_{im}$. Suppose
+\[
+ f(t)\ge K_{ij}(t)-\e_{ij},\quad
+ K_{ij}=\sum_k p_{ij}^k+R_{ij}+2\sum_\ell(Z_\ell)_{ij}P_\ell-e_{ij}.
+\]
+For each triple bound the sum of its three shares minus the three mixed root contributions from below by $c_{ijk}$. Summing and using positivity gives
+\begin{equation}\label{eq:account}
+ E+\sum_{i<j}e_{ij}\ \ge\
+ \sum_{i<j<k}c_{ijk}-C_0-\sum_\ell\tr Z_\ell-\sum_{i<j}\e_{ij}.
+\end{equation}
+A supplementary polynomial in a triple on the left may be included in the triple residual. A supplementary polynomial in a pair is subtracted in $K_{ij}$.
+
+The data in \file{Candidate/i180.xz}, \file{SecondDiagonal/narrow.xz} and \file{Stationarity/aim.xz} use this comparison. The checker \file{Reference/candidate/check16.py} works with exact rationals. It expands the compressed data into $17$ singleton classes and checks all $136$ pairs and $680$ triples. Stored symmetry saves space. The inequalities after expansion hold for every labelled tuple in the box.
+
+\subsection{Checking positivity}
+The Gram determinant for three points is
+$\Delta=1+2uvw-u^2-v^2-w^2\ge0$. On a box normalized to $[-1,1]^3$, subtract sums of squares with weights $1,1\pm x_i$ and $\Delta$ from a triple polynomial. These weights are nonnegative for feasible triples. Bound the remainder below by its constant Chebyshev coefficient minus the absolute sum of all others. For a pair put $r=\sqrt{2-2t}$ and test $1-rK_{ij}(1-r^2/2)$ on an enclosing chord interval $[r_0,r_1]$ with $r_0>0$, using the corresponding univariate squares and residual. A residual lower bound $d$ allows $\e_{ij}=\max(0,-d)/r_0$.
+
+Other certificates use Bernstein coefficients. These bound the values of a polynomial on a box since the basis functions are nonnegative and sum to one. Subdivision at midpoints gives new coefficients by taking successive averages. A nonnegative multiple of $\Delta$ can be subtracted before comparison, separately on each box. The fixed-point tests round slack down and upper bounds on $\Delta$ up. A coefficient test with a loss on a subbox is used only after deducting a bound for that loss in the final sum.
+
+\section{Separation and the contact drawing}\label{sec:drawing}
+All results from now on concern a global minimizer unless stated otherwise. Join $i$ and $j$ by the shorter great-circle arc if $t_{ij}\ge a$. A common neighbour is a third point joined to both ends of a pair.
+
+\begin{certificate}\label{cert:sep}
+Under stationarity and $E\le U'=106.05040484$, all off-diagonal products are strictly below $b$. A pair with no common neighbour cannot have product in $[-.14,.55]$.
+\end{certificate}
+The data are in \file{Structure/separation/}. First use a Legendre minorant of $f$ with nonnegative positive-order coefficients and an additional gain on a designated pair with product at least $.82$. Summing \eqref{eq:leg} excludes that range. For the subsequent bounds fix two anchors $A,B$ of product $t$. For each of the other $15$ points $z$, let $r=A\cdot z$, $s=B\cdot z$ and set
+\[
+ R_z=(s-tr)f'(r)+(r-ts)f'(s).
+\]
+Projecting the two forces onto the opposite anchors gives
+$(1+t)f(t)+\sum_zR_z=0$.
+
+For pairs among the remaining points take $h=\sum_\ell h_\ell P_\ell\le f$, with $h_\ell\ge0$ for $\ell>0$. Use the unit bisectors along $A+B,A-B$ as the first two axes. In the real addition formula the function
+$Y_{\ell m}(z)=P_\ell^{(m)}(z_1)\Re((z_2+\mathrm i z_3)^m)$, with the ordinary derivative, has coefficient $d_{\ell m}=(1+\mathbf1_{m>0})(\ell-m)!/(\ell+m)!$. For positive $h_\ell$ use
+\[
+ \frac{h_\ell d_{\ell m}}2\left(\sum_zY_{\ell m}(z)\right)^2
+ \ge \lambda\sum_zY_{\ell m}(z)-\frac{\lambda^2}{2h_\ell d_{\ell m}}.
+\]
+Use the indicated even $m$ with $\lambda$ a fixed coefficient times
+$((1+t)/2)^{\ell/2}((1-t)/2)^{m/2}$. Let $L(z)$ be the sum of the linear terms per point and $C$ the sum of their costs. For any signed $c$ the average over the $15$ choices of $z$ of
+\begin{align*}
+ &(1+c(1+t)) f(t)+105h_0-\frac{15}{2}\sum_{\ell>0}h_\ell-C-U'\\
+ &\hspace{35mm} +15\{f(r)+f(s)+L(z)+cR_z\}
+\end{align*}
+is at most $E-U'$. In particular, at least one of these expressions must be nonpositive.
+
+The verifier proves strict positivity on successive excluded bands, lowering the upper bound to $.78$, $.754$ and $.734$. It uses $(r\pm s)^2\le2(1\pm t)$, clears positive cubed chords, and bounds $f(t)$ below by the cubic Taylor polynomial at the left endpoint. Its coefficient is nonnegative since $c\ge-1/2$. Interpolation of endpoint inequalities uses nonnegative weights. For the gap test, symmetry allows $r\le a$ since there is no common neighbour. The arithmetic uses exact polynomial coefficients and Bernstein subdivision.
+
+\subsection{Intersections}
+A convex combination of two or three mutually contacting points has norm at least $\sqrt{(1+2a)/3}>b$. Indeed the square is at least $a+(1-a)\sum_i\alpha_i^2$ for the convex weights $\alpha_i$. The products of its normalization with the points have weighted mean equal to that norm. Hence no third vertex lies on an edge, and the short spherical triangle of three contacting vertices contains no fourth vertex, even on its boundary.
+
+Suppose two arcs with distinct endpoints intersect in their interiors. Let $u,v$ be their endpoint products, and let $y,z$ be convex combinations of the two respective pairs in the direction of their intersection. Write the two sets of weights as $(1\pm A)/2,(1\pm B)/2$ and set $p=(1+a)/2=.665$. Then $y\cdot z=\|y\|\|z\|\le b$, and each squared norm is at least $p$. Thus $u,v\le 2b^2/p-1\le.621$. With $r=(1+u)/2$, the squared product of the more heavily weighted endpoint with the intersection direction is
+\[
+ 1-\frac{r(1-r)(1-|A|)^2}{r+(1-r)A^2}\le b^2/p.
+\]
+The right bound follows by using $z/\|z\|$ for the direction. The left expression is increasing in $r\ge p$ and $|A|$. Evaluation at $p,.237$ gives $|A|<.237$ and likewise $|B|<.237$.
+
+Set $h=.237^2$, $c=.1629$, $\lambda=.855$ and $D=A^2+B^2+A^2B^2$. Then
+\[
+ \sqrt{(p+(1-p)A^2)(p+(1-p)B^2)}\ge p+cD .
+\]
+This follows by squaring and using $A^2B^2\le h(A^2+B^2)/2$ and $D^2\le2h(1+h/2)^2(A^2+B^2)$. Each partial derivative of $4\|y\|\|z\|$ with respect to a diagonal product is at least $(1-h)p/b\ge\lambda$. For the four side products $s_i$, the deviations of the weights in $4y\cdot z$ from one sum to zero and have sum of squares $4D$. By Cauchy's inequality,
+\[
+ 4\|y\|\|z\|\le \sum_i s_i+4cD+\sum_i(s_i-p)^2/(4c).
+\]
+Combining with the lower bound proves
+\begin{equation}\label{eq:cross}
+ G=\sum_i(s_i-p+(s_i-p)^2/(4c))-\lambda(u+v-2a)\ge0 .
+\end{equation}
+Every side has product at least $.383$. Otherwise, with $d=(b-.383)/4$, we would have $y\cdot z<b-d(1-|A|)(1-|B|)$. But minimizing the quadratic at fixed $|A|+|B|$ and then in that sum gives
+\[
+ d(1-|A|)(1-|B|)+c(A^2+B^2)\ge 2cd/(2c+d)\ge b-p ,
+\]
+contradicting the norm bound. Here $d<2c$, so the minimum at fixed sum is at $|A|=|B|$.
+
+\begin{certificate}\label{cert:cross}
+The constraints for these four marked points, including \eqref{eq:cross}, force $E>U'$ at stationarity.
+\end{certificate}
+The verifier \file{Reference/structure/cross/verify.py} checks the numerical geometric inequalities above and the data \file{Structure/cross/N17-330.json}. It subtracts a nonnegative multiple of $G$. Give the four sides type $S$, the two diagonals type $D$, the pairs between marked and unmarked vertices type $X$ and the remaining pairs type $Y$. The triple counts for $SSD,SXX,DXX,XXY,YYY$ are respectively $4,52,26,312,286$. The symmetry of these classes makes the incidence count per fixed pair constant within each type. Use these counts to sum the triple residuals of Section~\ref{sec:positive}. The resulting excess over $U'$ is greater than $.0048735$.
+
+Consequently the contact drawing is planar and every graph triangle is facial on its short side. The two sides of an edge can accommodate at most two common neighbours.
+
+\section{Degrees and the two counting inequalities}\label{sec:counts}
+\begin{certificate}\label{cert:degree}
+Every vertex has degree four, five or six.
+\end{certificate}
+For the low-degree test mark a point $P$ and split the other labels into $A,B$ of sizes $3,13$. If the degree were at most three, put all contacts at threshold $.35$ in $A$, padding as necessary. Require only $t_{Pj}\le.35$ for $j\in B$, besides the global cap. For the high-degree test put seven contacts at threshold $.33$ in $A$, requiring $t_{Pj}\ge.33$ there. The two data files are \file{Structure/valence/N17d3.json} and \file{Structure/degree7.json}.
+
+For $d=|A|$, triples $PAA,PAB,PBB$ and the ordinary triples have multiplicities $\binom d2,d(16-d),\binom{16-d}2,560$. The roots distinguish the pole, and the pole's columns distinguish $A,B$. Corrections to the shares on a pole pair may distinguish the class of the third point. If there are $s,t$ available points of the two classes, the multipliers $-t,s$ sum to zero with those multiplicities. On an ordinary pair use a baseline Legendre contribution spread over $14$ ordinary triples, and put the difference to the actual classes in its unique pole triple. Distribute the diagonal terms over the $16$ incident pairs. The two stationary bounds checked by \file{Reference/structure/check_degree.py} exceed $U$ by more than $.0006602$ and $.0043703$ respectively.
+
+Let $m$ count edges, $T$ graph triangles and $n_i$ vertices of degree $i$. Use
+\[
+ W=\sum_j\binom{d_j}{2},\qquad H_G=T-2m+60,\qquad V=W-10m+255 .
+\]
+The degree identities are $V=n_4$ and $n_6=2m-85+V$. We have $34\le m\le45$. Apply Euler's formula to the components separately, counting lengths of facial walks. No face has length below three. A triangle cannot bound a face on both sides by the degree bound. Thus for $c$ components,
+\begin{equation}\label{eq:euler}
+ H_G=8(c-1)+\sum_{|F|\ge4}(|F|-4).
+\end{equation}
+In fact the total number of faces of the separate drawings is $m-17+2c$ and the sum of their lengths is $2m$.
+
+\begin{certificate}\label{cert:counts}
+The two files \file{Structure/counts/trialH.json} and \file{Structure/counts/trialv.json} imply $H_G<1$ and $V<9$ respectively.
+\end{certificate}
+The certificates use one vertex class with different Chebyshev columns for edges and nonedges. Add to each triple with $j$ edges
+\[
+ \alpha j/15+\beta\mathbf1_{j=3}+\gamma\binom j2+\delta/680 .
+\]
+This sums to $\alpha m+\beta T+\gamma W+\delta$. For a constituent pair with edge indicator $e$ and $r=j-e$ the following expressions can be subtracted with nonnegative polynomial weights depending only on that pair,
+\[
+ r+2(e-4)/15,\qquad 2(6-e)/15-r,\qquad
+ 2/15-\mathbf1_{r=2}\quad\text{(last expression on edges only)}.
+\]
+Their sums over the third vertex are respectively $d_u+d_v-8$, $12-d_u-d_v$, and two minus the common-neighbour count. These are nonnegative by the preceding results.
+
+With $M_j$ the number of triples with $j$ edges, counting pairs, wedges and triangles gives
+\[
+ (M_0,M_1,M_2,M_3)=(680-15m+W-T,\ 15m-2W+3T,\ W-3T,\ T).
+\]
+If the triple bounds are $C-L_j$ and the scalar Legendre coefficients are $z_\ell$, resummation gives
+\[
+ E+\alpha m+\beta T+\gamma W+\delta
+ \ge 680C-17\sum_\ell z_\ell-\sum_{j=0}^3M_jL_j .
+\]
+Both the stipulated approximation losses and additional Bernstein losses are included in $L_j$. The checker in \file{Reference/structure/verify33.py} tests these linear consequences over the allowed integers. It can start with $0\le H_G\le60$ by \eqref{eq:euler} and $3T\le2m$.
+
+It follows that the drawing is connected with only triangles and quadrilaterals. Since $n_6\ge0$, $m\ge39$. There are $45-m\le6$ quadrilaterals. A repeated vertex on a facial walk would split it into two closed walks each of length at least three, since an immediate reversal would require degree one. Thus all face boundaries are simple and there is no cut vertex.
+
+\section{Connectivity and common neighbours}\label{sec:geometry}
+At a root, neighbours with radial products $p,q\in[a,b]$ and mutual product at most $c$ have smaller azimuthal angle with cosine at most
+\[
+ C_c(p,q)=\frac{c-pq}{\sqrt{(1-p^2)(1-q^2)}}.
+\]
+For $c=a,b$ the partial derivative in $p$ has the sign of $cp-q$, so the maximum on a rectangle is at a corner. Put
+\[
+ \beta=\arccos(a/(1+a)),\qquad
+ \cos\nu=\frac{b(1-a)}{\sqrt{(1-a^2)(1-b^2)}} .
+\]
+The corner maximum for $c=b$ is $\cos\nu<\cos(\beta/2)$, as checked by squaring in \file{Reference/structure/one_common.py}. For $c=a$ the expression decreases in each variable. Thus all neighbours are separated by an angle greater than $\beta/2$ and nonadjacent neighbours by more than $\beta$.
+
+\begin{lemma}\label{lem:span}
+Any four common neighbours of a nonedge induce a connected graph.
+\end{lemma}
+\begin{proof}
+Let $u,v$ be the nonedge, $t=u\cdot v$, and $z$ a common neighbour with $p=u\cdot z,\ q=v\cdot z$. In particular $u,v$ cannot be antipodal. The unsigned angles $A_z,B_z$ of the two arcs to $z$ relative to the short base $uv$ are below $\pi/2$ because $p-tq,q-tp>0$. We have $A_z+B_z\le2\beta$. Indeed the derivative of their sum in $p$ in the interior is
+\[
+ \frac{t-pq-1+p^2}{(1-p^2)\sqrt{1+2tpq-t^2-p^2-q^2}}<0 ,
+\]
+and similarly in $q$. Move both variables linearly to $(a,a)$ in the feasible ellipse. This endpoint is feasible since $2a\le\sqrt{2+2t}$. There the two cosines equal $a\sqrt{(1-t)/((1+t)(1-a^2))}\ge a/(1+a)$. Continuity gives the boundary cases.
+
+Consider the spans of any chosen common neighbours in the facing half-planes at the two endpoints. If all lie on one side of the great circle through the base, the sum of spans is at most $\pi$. Otherwise the same neighbour is outermost at both ends on each side. To see this, project centrally onto an affine plane with normal $u+v$. The two-edge paths are noncrossing and the triangles on each side of the common base are nested. The cyclic order of the rays is preserved. The two outermost neighbours and the preceding angle-sum inequality bound the sum of spans by $4\beta$. Points on the base cause no increase in this bound.
+
+If four common neighbours induced a disconnected graph, in each of the two linear orders there would be a gap greater than $\beta$ between distinct components and two further gaps greater than $\beta/2$. This contradicts the span bound.
+\end{proof}
+
+\begin{proposition}
+The contact graph is $3$-connected.
+\end{proposition}
+\begin{proof}
+Suppose deleting $u,v$ disconnects the graph. Every remaining component attaches to both. At $u$ the edges of a component form a contiguous block in cyclic order. Indeed two such edges and an internal simple path form a Jordan curve. All other components must reach $v$ and thus lie on its side of that curve. Treat a direct edge $uv$ as a separate block. At a transition between two component blocks the intervening face must pass through $v$. It is a quadrilateral $u,x,v,y$ with $x,y$ in different components.
+
+If $uv$ is an edge, at least one transition avoids that edge. The face and the facial triangle $uxv$ then occupy both sectors at $x$, forcing degree two. Otherwise each component supplies two middle vertices on its boundary transitions. They are distinct, since a single one would have degree two or separate the rest of that component. Choosing two components produces four common neighbours inducing a disconnected graph, contrary to Lemma~\ref{lem:span}.
+\end{proof}
+
+\subsection{Intervals for pairs}
+If $W$ consists of $k>0$ common neighbours of $x,y$, take the inner product of $x+y$ with $\sum_{u\in W}u$ and use Cauchy's inequality. With $B_{uv}=b$ on contacts and $a$ otherwise,
+\begin{equation}\label{eq:cauchy}
+ t_{xy}\ge \frac{2k^2a^2}{k+2\sum_{\{u,v\}\subset W}B_{uv}}-1 .
+\end{equation}
+Replacing every $B_{uv}$ by $b$ gives the coarser bound $2ka^2/(1+(k-1)b)-1$.
+
+A nonedge with at least three common neighbours has $t<.267$. Otherwise no common neighbour is on the short base since $\sqrt{(1+t)/2}>b$. Two common neighbours are on the same side and have nested triangles. The squared norm of any convex combination of the base points and the outer neighbour, with total base weight $\lambda$, is at least
+\[
+ \lambda^2 s+2\lambda(1-\lambda)a+(1-\lambda)^2
+ \ge (s-a^2)/(s+1-2a)>b^2,\qquad s=(1+.267)/2 .
+\]
+The inner neighbour cannot be the normalization of such a combination.
+
+For a nonedge $x,y$ with exactly one common neighbour $z$, put $p=x\cdot z\le q=y\cdot z$ after interchange. They are not consecutive in the cyclic list at $z$, since the intervening face would supply an edge or another common neighbour. On the shorter angular interval choose an intervening neighbour of $z$. It must be nonadjacent to at least one endpoint. Set
+\[
+ D(p)=\frac{a^2(1-p)}{(1+p)(1-a^2)},\qquad L=\cos^2\nu .
+\]
+Adding the resulting two angle bounds yields
+\begin{equation}\label{eq:one}
+ t_{xy}\le pq+\sqrt{(1-p^2)(1-q^2)}
+ \left(\sqrt{D(p)L}-\sqrt{(1-D(p))(1-L)}\right).
+\end{equation}
+The parenthesis is negative since $D(p)+L<1$, and decreases with $p$. On a cell $l\le p\le P$ use $P$ in the first two factors and $D(l)$ in the parenthesis. The bound is increasing and convex in $q$. For its maximum use $q=b$. For the maximum after subtracting $q$, test $q=l,b$. Comparing radicals by squaring with sign checks gives the two conclusions
+\begin{equation}\label{eq:oneaux}
+ t_{xy}<.295,\qquad
+ t_{xy}\ge.25\ \Longrightarrow\ p+q>t_{xy}+1.172 .
+\end{equation}
+The finite interval comparisons are in \file{Reference/anchored/one_common/geometry.py}.
+
+\section{Two anchored energy comparisons}\label{sec:anchors}
+\begin{certificate}\label{cert:anchors}
+At stationarity with $E\le U$ and all distinct products at most $b$, a pair without a common contact avoids $[-.23,-.14]$ and $[.55,.56]$. Under the contact drawing hypotheses of Section~\ref{sec:geometry}, a nonedge with one common contact has product below $.25$.
+\end{certificate}
+Together with Certificate~\ref{cert:sep} this allows a zero-common-neighbour nonedge to end at $-.23$ and such an edge to start at $.56$. We give the accounting since the marked and ordinary tests must use the same factors.
+
+Let $M=15$, $C=680$. For a witness write $b_0,\tau$ for its bound per triple and its balancing parameter, $\ell_j$ for its scalar Legendre weights and $F$ for the radial multiplier in the force identity. For angular order $k=0,\ldots,12$, $B_k(u)$ is the column of the first $13-k$ Chebyshev polynomials at $(1000u+133)/867$. Use the leading block $G_k$ of the stored positive matrix. Put
+$p_{xk}(y)=B_k(x\cdot y)\zeta_x(y)^k$ and $S_{xk}=\sum_{y\ne x}p_{xk}(y)$. The ordinary triple slack is
+\begin{align*}
+ L(u,v,w)={}&-b_0-\tau+\sum_{\rm cyc}\left[
+ \frac{f(u)}M-\sum_{j=1}^{12}\ell_j\left(\frac{2P_j(u)}M+\frac{17}{3C}\right)\right.\\
+ &-\frac{2(1-u^2)f'(u)F(u)}M
+ -(w-uv)(f'(u)F(v)+f'(v)F(u))\\
+ &\left.-2\sum_{k=0}^{12}\left(Q_k B_k(u)^TG_kB_k(v)
+        +\frac{(1-u^2)^k}{M}B_k(u)^TG_kB_k(u)\right)\right].
+\end{align*}
+Each pair belongs to $M$ triples. Expanding Section~\ref{sec:positive} gives
+\[
+ E-Cb_0=C\tau+\sum L+\sum_{x,k}S_{xk}^*G_kS_{xk}
+               +\sum_j\ell_j\sum_{x,y}P_j(x\cdot y).
+\]
+
+Mark anchors $A,B$ with product $t$. At each use the tangent axis towards the other and a common normal. For $r=A\cdot z$, $s=B\cdot z$ the two projected coordinates have real parts $(s-tr)/\sqrt{1-t^2}$ and $(r-ts)/\sqrt{1-t^2}$ and the same imaginary part $\pm\sqrt{\Delta/(1-t^2)}$. At a reference product $t_0$ let $d$ be $(1-t_0^2)^{-1/2}$ rounded down to fifteen decimals. Scale the extra coordinates of the witness matrix by $(d\sqrt{1-t^2})^k$ by congruence. Write $c_k,e_k$ for its adjoining columns and $h_k$ for the trace of the trailing block, omitting the second column for $k=0$. With $J_k(p)=c_k^T\Re p+e_k^T\Im p$, the block inequality gives
+$S^*G_kS\ge2J_k(S)-h_k$.
+
+Consequently on the $M$ marked triples we may replace $L(r,s,t)$ by
+\begin{align*}
+ L_*={}&L(r,s,t)+C\tau/M\\
+ &+\sum_k\left(2J_k(p_{Ak}(z)+p_{Bk}(z))
+                  +\frac{4(1-t^2)^{k/2}c_k^T B_k(t)-2h_k}{M}\right)\\
+ &+o\left((s-tr)f'(r)+(r-ts)f'(s)+(1+t)f(t)/M\right).
+\end{align*}
+Here $o$ is a signed scalar. The last line sums to zero by the projected forces. Summing the modified and ordinary slacks gives a lower bound for $E-Cb_0$. With no common contact use $r\le a$ by interchange. On each band interpolate the two \emph{complete inequalities} by opposite-endpoint distances divided by the band width. The tests verify $Cb_0>U$ at both ends, ordinary slacks separately and the interpolated marked slack on the entire band.
+
+For the one-contact case orient the normal to give the unique common neighbour nonnegative normal coordinate. Write $h$ for its indicator among the $M$ points. At $t_0=.25$ there are three additional terms in $L_*$,
+\begin{align*}
+ &n d\,(\pm\sqrt\Delta)\,(f'(r)+f'(s)),\\
+ &(c+.082(t-.25))(h-1/M),\\
+ &\mu\left[h(1.422-r-s)+(t+1.172-1.422)/M\right].
+\end{align*}
+The first sums to zero by the normal force equations, and the second by the count of marked neighbours. The last sums to a nonpositive quantity for $\mu\ge0$ by \eqref{eq:oneaux}. Both signs are tested for $h=0$. Testing the closed band $[.25,.295]$ suffices.
+
+The folders \file{Anchored/no_common} and \file{Anchored/one_common} contain the rounded witnesses. The matching checkers in \file{Reference/anchored} test positive matrices by rational elimination and clear positive cubed chords before Bernstein subdivision. For a radical term with $l\le\sqrt\Delta\le u$, $0\le l<u$, use the secant $(\Delta+lu)/(l+u)$ below and the tangent $(\Delta+(l+u)^2/4)/(l+u)$ above, according to sign. The residual coefficient can be bounded with the endpoints. This accounts for the radical without squaring an inequality of unknown sign.
+
+\section{Covering the contact graphs}\label{sec:maps}
+The graphs are simple $3$-connected sphere maps on $17$ vertices. Their degrees are between four and six, $n_4\le8$, every $3$-cycle is facial, and there are at most six quadrilaterals, with all other faces triangular. We explain two traversals. The first, using plantri~\cite{plantri}, is convenient for generating a list. A second traversal verifies its required coverage. Completeness of the first generator is therefore unnecessary for the theorem.
+
+\subsection{Completion by diagonals}
+A quadrilateral face cannot have an edge joining opposite corners through the complementary disk. Such an edge would separate the two other corners upon deletion of its endpoints. At least one of the opposite pairs has precisely two common neighbours. Otherwise, through the complementary disk each opposite pair would have a length-two path with a middle vertex outside the face. Alternation on the boundary forces the two paths to have the same middle vertex. The resulting wheel has four facial triangles, since every $3$-cycle is facial and the remaining rim vertices lie on the other side. Those triangles fill the complementary disk, impossible with $17$ vertices.
+
+Call a diagonal with just two common neighbours admissible. Inserting one in the face creates precisely the two new facial triangles. Simplicity, $3$-connectivity and minimum degree four persist. Repeating completes the map to a triangulation with all $3$-cycles facial. After $j$ insertions the number of degree-four vertices is at most eight, the maximum degree is at most $6+j$, and $\sum_v(\deg v-6)_+\le2j$.
+
+\begin{lemma}
+A simple triangulation of the sphere of order at least six in which every $3$-cycle is facial can be obtained from the octahedron by successive vertex splits at two nonconsecutive neighbours.
+\end{lemma}
+\begin{proof}
+Each link is an induced cycle and each degree is at least four, since a degree-three vertex would have a separating neighbour triangle. At order six the degree sum gives regularity, and the graph is the octahedron.
+
+For order greater than six we claim an edge exists on no induced square. If there are induced squares, take a disk bounded by one with as few interior vertices as possible, considering both sides. A disk without interior vertices would give a chord. Its interior induces a connected subgraph, since every small triangle meets the interior and every internal edge has an interior endpoint. If there are two or more interior vertices, take an edge between them. A square containing that edge cannot reach the exterior, since an excursion would also require two boundary vertices. If induced it would bound a smaller disk. In the case of one interior vertex the disk is a wheel. If every spoke lies on an induced square, each such square must pass through the exterior and use opposite rim vertices. The two exterior two-edge paths between the two opposite pairs must have the same middle vertex. Facial triangles then fill the exterior wheel, giving only six vertices. This proves the claim.
+
+Contract the chosen edge and coalesce the two duplicate edge pairs. There are exactly two common neighbours. A new nonfacial triangle through the contracted vertex would use one exclusive neighbour of each endpoint, giving an induced four-cycle before contraction. All other triangles survive as faces, except the two removed in contraction. The inverse operation splits a vertex at two nonconsecutive neighbours in its link. Duplicate the incidences at these neighbours, distribute the two open arcs between the new vertices and join the new vertices. They have degree at least four. Induction proves the lemma.
+\end{proof}
+
+\subsection{Following a completion backwards}
+The program \file{Reference/bulk/maps/tri.cpp} tries every split in the lemma. It merges graphs only on equality of entire relabelled adjacency matrices. At the final split the preceding degree restrictions with $j\le6$ retain $150\,845$ starting triangulations.
+
+For the forward completion select an admissible diagonal of least score among all remaining quadrilaterals. The score is a function of endpoint degrees and adjacent degrees specified in \file{Reference/bulk/maps/erase.cpp}. Any such function works if the same convention is used in reverse. Keep ties. In reverse try edges having two common neighbours and endpoint degrees at least five. The common neighbours are the other two corners of the new quadrilateral. Its boundary edges lose a common neighbour and cannot subsequently be removed, so earlier quadrilaterals persist. Retain the deletion if the deleted edge could have been a least-score insertion, testing both diagonals in all remembered quadrilaterals in the map after this deletion.
+
+After $r$ deletions at most $6-r$ further deletions are possible. Hence the excess degree above six cannot exceed $2(6-r)$ and the number of degree-four vertices cannot exceed eight. These conditions preserve the reverse of a permitted forward completion. At each relevant node with degrees at most six the checker requires a table exclusion from Section~\ref{sec:hist}, a full adjacency bijection to a record submitted to the subsequent comparisons, or a separating pair exhibited by disconnection after deletion. The last possibility has been ruled out for a minimizer. Hashes and signatures only select candidates for the bijections. The checker verifies each adjacency bit.
+
+\section{Three shared inequalities and a rank restriction}\label{sec:hist}
+\subsection{The tables}
+For a pair write $e$ for its edge indicator, $c$ for its number of common contacts, and $s$ for the sum of endpoint degrees. The numbers of third vertices joined to zero, one and two of its ends are
+\[
+ (m_0,m_1,m_2)=(15-s+2e+c,\ s-2e-2c,\ c).
+\]
+Use the index $v=35e+7(s-8)+c$. For the triple comparisons of Section~\ref{sec:positive}, allow an additional polynomial $h_{e,r}(t)$ for each constituent pair, where $r$ is the number of the other edges of the triple. The six polynomials have degree at most nine. If the four triple residual bounds have common constant $C_0$ and maximum loss $\e$, this gives
+\begin{align}
+ E-U&\ge B+\sum_{i<j}p_{v_{ij}}(t_{ij}),\label{eq:hist}\\
+ B&=680(C_0-\e)-17\sum_\ell z_\ell-U,\qquad
+ p_v=-\sum_{r=0}^2 m_r h_{e,r}.\notag
+\end{align}
+The $z_\ell$ are the scalar Legendre coefficients. For a table it suffices to check $p_v\ge w_v-\e'$ for every type on the coarse intervals of \eqref{eq:cauchy} and Certificate~\ref{cert:sep}. The verifier \file{Reference/bulk/special/tables.py} rounds $2^{49}(B-136\e')$ strictly down and the $2^{49}w_v$ down. A nonnegative integer sum gives a strict exclusion. The total absolute-value budget is below $2^{62}$.
+
+\begin{certificate}\label{cert:maps}
+The data \file{Graphs/special/h3.json}, \file{h5.json}, \file{h6.json} satisfy the table inequalities. The reverse traversal covers every required graph by the three alternatives of Section~\ref{sec:maps}. There are $2\,399\,639$ records passed to the rank calculation.
+\end{certificate}
+
+\subsection{Keeping the quadratic part}
+Use the polynomial comparison \file{h3.json} before taking pair minima. Set $\eta=1/100$ and $q_v(t)=p_v(t)/\eta-t^2$. Let $m_v(x)$ bound $\min_t(q_v(t)+2xt)$ from below. For a real symmetric matrix $Z$ and a scalar $\sigma$ one has
+\begin{align}
+ \frac{E-U}{\eta}\ \ge\ &
+ \frac B\eta+\sum_{i<j}m_{v_{ij}}(Z_{ij})+\tr Z-\frac{17}2+17\sigma \notag\\
+ &-\frac12\sum_{j=1}^3 \max(0,\lambda_j(Z+\sigma I))^2 ,\label{eq:rank}
+\end{align}
+where eigenvalues are in decreasing order. Indeed if $G=(t_{ij})$ with unit diagonal, the term left to bound is $\|G\|_F^2/2-\ip{Z+\sigma I}{G}$. The trace inequality bounds the inner product above by the sum of products of eigenvalues in the same order. Only three eigenvalues of $G$ can be positive. Minimizing each scalar quadratic on the nonnegative axis proves \eqref{eq:rank}.
+
+In \file{Reference/bulk/screen/curves.py}, round the allowed intervals out to a grid of step $2^{-10}$. Convert the polynomials to rational Bernstein coefficients, round down at scale $2^{38}$, and lower each chord of the graph of $q_v$ enough that all its Bernstein coefficients lie below those of the polynomial. At a shared endpoint use the lower value. The lower convex hull of these nodes gives support minima attained at vertices. The loss of the underlying triple inequality is recomputed for this step.
+
+The acceptance part of \file{spectral.cpp} rounds $Z,\sigma$ and a proposed change of basis $V$ in units of $2^{-24}$. It forms
+\[
+ M=VV^T,\qquad D=V(Z+\sigma I)V^T
+\]
+by integer multiplication. Subtracting off-diagonal absolute row sums from the diagonal of $M$ gives a checked bound $M\succeq gI$ with $g>0$. Adding them to the diagonal of $D$ gives $D\preceq\diag(u_i)$. Thus $V$ is invertible. On the subspace omitting the $j-1$ largest $u_i$, the Rayleigh quotient of $Z+\sigma I$ at $V^Tx$ is bounded above by $\max(0,u_{[j]})/g$, with the $u_{[j]}$ in decreasing order. The min-max principle bounds the $j$th positive part by the same number. Round positive ratios up before squaring. Bounds $64,2,64$ on the entries of $Z,V,\sigma$ keep the first matrix products in signed $64$-bit range. The last products, squares and totals use signed $128$-bit integers. A graph is discarded only for strict positivity in \eqref{eq:rank} after all losses.
+
+\section{Labelled comparisons on chord intervals}\label{sec:labelled}
+A box is a list of simultaneous closed intervals for the $136$ products. If $I_{ij}$ encloses the chord $\sqrt{2-2t_{ij}}$ in such a box, then for any $Z_\ell=F_\ell^TF_\ell$, equation~\eqref{eq:leg} implies
+\begin{equation}\label{eq:price}
+ E\ge-\sum_{\ell=1}^L\tr Z_\ell+
+ \sum_{i<j}\min_{r\in I_{ij}}
+ \left(\frac1r-2\sum_{\ell=1}^L(Z_\ell)_{ij}P_\ell(1-r^2/2)\right).
+\end{equation}
+This inequality costs a univariate comparison per pair. Its coefficients can depend on the labelled graph and every interval in the box. A floating-point optimizer proposes factors. The exact test that follows also works with any other proposed factors of the same dimensions.
+
+\subsection{The integer test}
+Use degrees through $L=5$ or $6$ with respective row counts $9,3,4,3,2$ and optionally $4$. Round chord endpoints outward on a $10^{-9}$ grid. Divide the interval into $16$ equal closed segments for the single-box pass and $32$ for the subdivision trees. On each segment express the polynomials
+\[
+ 1,\qquad -2rP_\ell(1-r^2/2)\quad(1\le\ell\le L),\qquad r
+\]
+in the Bernstein basis of degree $2L+1$. The last polynomial has strictly positive coefficients. A ratio to it is a convex combination of ratios of corresponding coefficients, with common weights for all numerators. Thus the least row value of the linear combination is a lower bound. Round each ratio down in units of $2^{-26}$. For a negative multiplying coefficient deduct one rounding unit times its absolute value.
+
+The entries of $F_\ell$ are signed $16$-bit integers divided by $2^{15}$. Each matrix entry of $Z_\ell$ is then a dot product scaled by $2^{-30}$. The integer coefficients of the row in the table are bounded by $2^{28}$ in absolute value. The kernel checks that $2^{30}$ plus the absolute sum of the unscaled multipliers is less than $2^{34}$. It takes signed $64$-bit minima, accumulates the total including the trace deduction in $128$ bits and rounds down to units of $2^{-42}$. Only a strict inequality against the rational $U$ is accepted. See \file{Reference/bulk/screen/table.py}, \file{prepare.py} and \file{minimum16.cpp}. The last file is specialized to $17$ labels before compilation.
+
+There is a second calculation of every table in \file{Reference/day/work/audit.py}. It uses
+\[
+ -2rP_\ell(1-r^2/2)=-2\sum_{k=0}^\ell(-1/4)^k
+                     \binom{\ell}k\binom{\ell+k}k r^{2k+1}.
+\]
+The coefficient of $r^m$ at index $i$ of the degree-$n$ Bernstein basis on $[A,B]$ is the elementary symmetric polynomial of order $m$ in $n-i$ copies of $A$ and $i$ copies of $B$, divided by $\binom nm$. This follows by polarization of the monomial. The two calculations agree on all $75\,584$ entries.
+
+\subsection{Subdivision and graph counts}
+After a failed comparison split any chord interval at an interior segment boundary and check both subintervals. Each includes the cut. For nonedges with one common neighbour the first test uses upper endpoint $.295$. On the difficult trees this is tightened to $.25$ by Certificate~\ref{cert:anchors}. The files selecting different splitting rules give no exclusions by themselves.
+
+\begin{certificate}\label{cert:graphs}
+The rank, labelled and subdivision comparisons leave exactly the $33$ graph records in \file{Graphs/screen/targets.json}. Table~\ref{tab:graphs} records the sizes of the lists. Each earlier record has either a strict inequality or a verified passage to the next stage.
+\end{certificate}
+\begin{table}[htbp]
+\caption{Graph records by number $d=45-m$ of quadrilaterals. The first column of counts uses $n_4\le8$ throughout.}\label{tab:graphs}
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$& Initial & Three tables & Rank three & Single boxes & Trees\\
+\midrule
+0&230&193&112&17&5\\
+1&8\,530&5\,500&2\,119&125&9\\
+2&145\,329&70\,826&17\,019&480&10\\
+3&1\,104\,078&386\,796&62\,648&766&6\\
+4&3\,861\,138&896\,207&119\,480&623&2\\
+5&4\,708\,888&818\,526&116\,326&212&1\\
+6&1\,055\,268&221\,591&43\,768&15&0\\
+\midrule
+Total &10\,883\,461&2\,399\,639&361\,472&2\,238&33\\
+\bottomrule
+\end{tabular}
+\end{table}
+Of the $2\,238$ single-box survivors, the first $2\,158$ exclusions use $127\,300$ leaves. A further $29$ use $98\,393$ leaves and the last $18$ use $374\,986$ leaves with a different splitting rule. Thus $600\,679$ leaves cover $2\,205$ graphs. The generator and verification steps are coordinated by \file{Reference/bulk/replay.sh}.
+
+\section{Forty compulsory edges and ten diagonals}\label{sec:diagonal}
+Use the labels in Section~\ref{sec:rings}. Let $A$ consist of the following $40$ pairs.
+\begin{itemize}
+\item The pole $P_+$ joins every $U_j$, and $P_-$ joins every $L_j$.
+\item Each of the two outer cycles contains its five consecutive pairs.
+\item Both $U_j$ and $L_j$ join $M_{j-1}$ and $M_j$.
+\end{itemize}
+Let $\mathcal D$ be the set of ten pairs
+\[
+ V_j=\{U_j,L_j\},\qquad D_j=\{M_{j-1},M_j\},\qquad 0\le j<5 .
+\]
+They are the two possible diagonals of each of the five quadrilaterals of $A$.
+
+\begin{certificate}\label{cert:labels}
+Each record left by Certificate~\ref{cert:graphs} comes with a permutation under which its edges are $A\cup S$, where $S\subseteq\mathcal D$ and $|S\cap\{V_j,D_j\}|\le1$ for each $j$. There is one record with $S$ empty. On $P$ all products in $A$ exceed $.5657$ and all other products are below $.3091$.
+\end{certificate}
+The checker \file{Reference/remaining/cover.py} determines edges at $P$ by integer comparisons after a sign check and squaring. For the other records it decodes all $136$ bits of each graph and tests the permutation entries. The reference graph and the graph of $\X$ agree by Certificate~\ref{cert:upper}. We do not infer coordinates from the names of the labels in an arbitrary minimizer.
+
+Put $s=\max_{d\in\mathcal D} t_d$. If $s>.33$, then any maximizing pair is in $S$. There are $105$ choices of a member of $S$ to mark over the $32$ nonempty records. Consider simultaneous shifts $j\mapsto j+c$, reversal $j\mapsto-j$ on the two outer cycles with $j\mapsto-j-1$ on the middle one, and exchange of the outer cycles and poles. They generate $20$ explicit permutations preserving $A$ and $\mathcal D$. These are relabellings of the problem, regardless of symmetries of a competitor.
+
+Use the four ways to send the marked pair to its representative, and among them choose the lexicographically least image of $S$. Test the whole adjacency matrix after each chosen relabelling. The result is
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Type}&\text{Representative}&\text{Choices}&\text{Patterns}\\
+\midrule
+\text{Outer to outer}&(0,1)&47&36\\
+\text{Equatorial}&(2,3)&58&43\\
+\bottomrule
+\end{array}
+\]
+The file \file{Diagonals/boxes.json} records this calculation. For a closed band $\ell\le s\le u$, start with the pair restrictions of Sections~\ref{sec:geometry} and \ref{sec:anchors}. Raise the lower endpoint of the marked pair to $\ell$, and reduce the upper endpoint of each diagonal to at most $u$. This encloses every possibility in the band, including ties. The code regenerates the intervals for each band.
+
+\section{An angle estimate at a vertex of degree six}\label{sec:angles}
+At any degree-six vertex $Z$ in the $33$ graphs the link is an induced six-cycle, as verified by inspecting all links. Edges in the link give facial triangles, so this is the cyclic order up to reversal. For two opposite neighbours $X,Y$ put
+\[
+ p=Z\cdot X,\qquad q=Z\cdot Y,\qquad t=X\cdot Y .
+\]
+Take the shorter azimuth arc from $X$ to $Y$, either one at a tie. Let the two intervening neighbours be $U,V$ with radial products $u,v$, and the three successive angular gaps be $\alpha,\beta,\gamma$. Then $\Theta=\alpha+\beta+\gamma\le\pi$. Both $XV$ and $UY$ are nonedges.
+
+\begin{certificate}\label{cert:angles}
+The table \file{Angles/star.csv} gives $t\le.272435$ and sharper bounds under additional restrictions on one or both radial products. Among the simultaneous bounds in \file{Angles/affine.csv} are
+\begin{align*}
+ t&\le .84(p+q)-.953965,\\
+ t&\le1.125\min(p,q)-.543602,\\
+ t&\le \min(p,q)-.492415 &&\text{if }\min(p,q)\le.65,\\
+ t&\le .70(p+q)-.862375 &&\text{if }\max(p,q)\le.65.
+\end{align*}
+\end{certificate}
+Here is the finite derivation. Split $[a,b]$ at steps of $.005$, shortening the last cell and including the cut points of the tables. For a pair of cells $i,j$ take upward-rounded corner maxima $B_{ij}$ of $C_b$ and $A_{ij}$ of $C_a$ from Section~\ref{sec:geometry}. With indices $i,k,l,j$ for $p,u,v,q$ let
+\[
+ M_{ikl}=\min\{A_{il},\cos(\arccos B_{ik}+\arccos B_{kl})\}.
+\]
+We have $\cos(\alpha+\beta)\le M_{ikl}$, both by the nonedge and by the individual gap bounds. Arguing also from the other end,
+\begin{align*}
+ \cos\Theta\le\min\{&
+ \cos(\arccos M_{ikl}+\arccos B_{lj}),\\
+ &\cos(\arccos M_{jlk}+\arccos B_{ki})\}.
+\end{align*}
+All lower sums for a feasible arc are at most $\pi$. Consequently upward rounding in these steps preserves validity. Maximize the last bound over $k,l$ to get $H_{ij}$. Every $H_{ij}$ is negative. With $P,Q$ the upper endpoints in cells $i,j$,
+\[
+ t\le PQ+H_{ij}\sqrt{(1-P^2)(1-Q^2)}.
+\]
+Use a downward bound on the radical. For an affine upper bound subtract the prescribed nonnegative slopes times the lower endpoints before maximizing. For a constant bound restrict the maximum to the indicated radial cells.
+
+The program \file{Reference/day/anchored/star.cpp} rounds cosines in units of $10^{-8}$ by signed comparisons and squaring. Sines in the addition formula are bounded below by integer square roots. The products for comparing radicals are below $10^{29}$ and fit signed $128$-bit integers. The check regenerates both tables. In particular at $s\le.40$ each pole against the opposite ring has product at most $-.116788$, and each nonconsecutive equatorial pair at most $-.23$. Indeed each such pair either has no common contact, or is opposite at its unique common contact with respectively one or two added spokes. These incidences are checked by \file{star.py}. The force comparison below uses the individual bounds on each graph before taking a common enclosure.
+
+\section{A stationary inequality through a common cap}\label{sec:stationary}
+Our goal here is to prove that $s\le.40$ forces congruence. A small coordinate box and its complement require different comparisons.
+
+\subsection{The coordinate box}
+\begin{certificate}\label{cert:inner}
+Assume all distinct products are at most $b$ and
+$\|g(Y)-g(P)\|_\infty\le.179999$. There are rational centres $\tau'_e$ within $10^{-9}$ of the corresponding reference products such that
+\[
+ E(Y)-\frac1{2500}\sum_e(t_e-\tau'_e)^2
+ \ge 106.050404796892983531.
+\]
+\end{certificate}
+Here $e$ ranges over all unordered pairs. The data \file{Candidate/i180.xz} are checked by \eqref{eq:account}, including the intervals, the common penalty coefficient and every centre. Since the lower bound is greater than
+$U-(.009-12\cdot10^{-9})^2/2500$, the triangle inequality and $\sqrt{136}<12$ give $\|g(Y)-g(P)\|_2<.009$. Lemma~\ref{lem:local} applies.
+
+\begin{lemma}\label{lem:outside}
+Outside that closed coordinate box,
+$\|g(Y)-g(P)\|_2>.302$.
+\end{lemma}
+\begin{proof}
+Align $Y$ to $P$. A product change greater than $.179999$ in absolute value requires $\sqrt{2D}>.179999$ by the triangle inequality on the two displaced rows. Apply \eqref{eq:frame} with $\rho=5.64$. If $\delta\le.302$, the first bound gives $D<\rho$, where $D(\rho-D/2)$ is increasing. But
+\[
+ (.179999^2/2)(5.64-.179999^2/4)>.302^2 .
+\]
+The second bound contradicts the assumed value of $\delta$.
+\end{proof}
+
+\subsection{The projections}
+For the directed pair $i,j$ put $s_0=t_{ij}$ and in each summand let $u=t_{ik}$ and $v=t_{jk}$. Project \eqref{eq:force} onto $y_j$ and use $(1-u)f'(u)=f(u)/2$ to obtain
+\begin{equation}\label{eq:directed}
+ G_{ij}=\frac{1+s_0}{2}f(s_0)+
+ \sum_{k\ne i,j}\left((v-s_0)f'(u)+\frac{s_0}{2}f(u)\right)=0 .
+\end{equation}
+Use both multipliers $\lambda_{ijd}(s_0-\tau_{ij})^d$ for $d=0,1$, with rational centres $\tau$. The search used two coefficients for each of twenty directed pair orbits. Verification expands the list of ordered terms. No invariance of $Y$ is used.
+
+For each of $F(t)=(1+t)f(t)/2,\ f'(t),\ f(t)$ approximate $F$ by a polynomial $R$ in the normalized pair variable $x$. The required bound has the form
+\begin{equation}\label{eq:fit}
+ |R(x)-F(t)|\le 10^{-13}+\epsilon(t-\tau)^2 .
+\end{equation}
+Substitute $t=1-r^2/2$ and clear the positive denominator $r$ or $r^3$. For the first function the numerator is $1-r^2/4$. The checker proves the two polynomial inequalities on the enclosing chord interval by rational Bernstein subdivision. There are $84$ distinct tests before taking the two signs.
+
+Let $T$ be the sum of the multiplied projections with all three functions replaced by the corresponding polynomials. To track the error let $W$ bound the absolute multiplier by the sum of its absolute coefficients on $[-1,1]$. Bound $|s_0|$ in the same way by $S$, and bound $|v-s_0|$ by $H$, the absolute difference of the interval midpoints plus the two halfwidths. Charge the error in the first function to pair $ij$ with weight $W$, the error in $f'$ to $ik$ with weight $WH$, and that in $f$ to $ik$ with weight $WS/2$. By \eqref{eq:directed},
+\[
+ |T|\le e_0+\sum_e e_e(t_e-\tau_e)^2 .
+\]
+This keeps each quadratic loss attached to its own coordinate.
+
+\begin{certificate}\label{cert:force}
+When $s\le.40$ the pair domains of all $33$ graphs, tightened by Certificate~\ref{cert:angles}, lie in the domain of the same labelled comparison in \file{Stationarity/aim.xz}. With the multipliers and charges of \file{Stationarity/aim.force}, the comparison gives, at stationarity outside the coordinate box,
+\[
+ E(Y)\ge106.050406066385725208>U .
+\]
+\end{certificate}
+For clarity, the rational checker first obtains a lower bound $B$ for
+\[
+ E-c\sum_e(t_e-\tau'_e)^2+T-\sum_e\beta_e(t_e-\tau_e)^2 .
+\]
+It subtracts the additional pair polynomials in $K_{ij}$ and adds the mixed ones to the triple residual of Section~\ref{sec:positive}. The stored centres $\tau'$ of this comparison can differ from $\tau$. Increase $e_0$ by
+$c|\tau'_e-\tau_e|(2+|\tau'_e|+|\tau_e|)$ for each pair. The resulting bound is
+\[
+ E\ge B-e_0+\left(c-\max_e(e_e-\beta_e)\right)\|g(Y)-\tau\|_2^2.
+\]
+The checker \file{Reference/day/force/verify.py} verifies the domain of every record, the centre errors $\|\tau-g(P)\|_\infty<10^{-9}$, the bounds \eqref{eq:fit}, and the final strict comparison. The remaining penalty coefficient exceeds $.0001$. Lemma~\ref{lem:outside} gives
+$\|g(Y)-\tau\|_2^2>(.302-12\cdot10^{-9})^2>.091$.
+This yields the stated lower bound. Thus the case $s\le.40$ is finished, including the entire graph with $S$ empty.
+
+\section{Completing the diagonal comparisons}\label{sec:end}
+It remains to exclude $s>.40$. Use the marked domains from Section~\ref{sec:diagonal}. All subdivisions are in chord length as in Section~\ref{sec:labelled}.
+
+\subsection{The upper bands and an isolated maximum}
+\begin{certificate}\label{cert:upperbands}
+All $79$ patterns are excluded on each of $[.65,.675]$, $[.675,.70]$ and $[.70,.734]$. On the equatorial patterns with $.38\le s\le.44$ and every other diagonal product at most $.35$, one has $E\ge106.050599771028708902>U$.
+\end{certificate}
+
+For the upper bands \file{Reference/remaining/upper.py} checks $237$ complete trees by \eqref{eq:price}, with $L=5$. The table gives the numbers of strict energy comparisons at leaves.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Band}&\text{Outer to outer}&\text{Equatorial}\\
+\midrule
+{[.650,.675]}&73\,011&234\,445\\
+{[.675,.700]}&14\,133&59\,897\\
+{[.700,.734]}&1\,631&7\,541\\
+\bottomrule
+\end{array}
+\]
+For the other assertion take the interval hull of all $43$ equatorial patterns, including the images under permutations fixing the mark. Intersect with the nine caps of $.35$. The file \file{SecondDiagonal/narrow.xz} supplies an instance of \eqref{eq:account} with all added potentials zero. The checker verifies each interval inclusion and the strict bound.
+
+It follows that in a surviving equatorial case with $s\le.44$ some \emph{other} added pair has product greater than $.35$, since an unadded pair has product below $.33$. This single implication avoids the need to choose the second pair in advance.
+
+\subsection{Sharing a tree between marks}
+\begin{certificate}\label{cert:pilot}
+The $28$ successful entries of \file{Trees/pilot.json} exclude their marked cases on the bands from $.395$ to $.65$ for an outer-to-outer mark and from $.38$ to $.65$ for an equatorial mark. They have $488\,945$ energy leaves.
+\end{certificate}
+The bounds cover slightly more than needed. One equatorial pattern, indexed \file{e23}, has just one addition. Its domain above the isolated-maximum test can start at $.44$. It is among the cases treated by the grouped comparison below. A pilot entry with zero leaves gives no exclusion. The checker regenerates all accepted trees and checks the exact lower margins.
+
+Return now to the original graph labellings. Given a graph $A\cup S$ with $S\ne\varnothing$, let $T\subseteq S$ consist of the pairs whose marked cases have no direct proof in Certificate~\ref{cert:pilot}. A survivor has a maximum in $T$. All but $21$ graphs have $T=\varnothing$, and $51$ distinct marked patterns occur in the others. The verifier reconstructs this correspondence from all $105$ original choices, testing the permutations.
+
+Start each added pair in the same interval $[.33,.65]$. At a node write $[L_p,H_p]$ for the current closed product interval on $p\in S$, rounded outward by the chord grid, and $L=\max_{p\in S}L_p$. The following lower thresholds are sufficient for possible maximizers,
+\[
+ B_p=
+ \begin{cases}
+ .395& p\text{ is outer to outer},\\
+ .38& p\text{ is equatorial and some }q\ne p\text{ in }S\text{ has }H_q\ge.35,\\
+ .44&\text{otherwise}.
+ \end{cases}
+\]
+In fact $s>.40$ in the cases under consideration, and the last bound follows from Certificate~\ref{cert:upperbands}. Retain $p\in T$ only if $H_p\ge\max(L,B_p)$. With none left the box is impossible. Otherwise every added product is at most the largest $H_p$ among those retained. If just one pair remains, its lower endpoint can be raised to $\max(L,B_p)$. These implications are necessary even at ties.
+
+The interval $[i,j)$ of \emph{segment indices} represents the \emph{closed} chord interval from endpoint $i$ to endpoint $j$. Products decrease as the index increases. For a lower threshold $B_p$, keep all segments whose left chord endpoint has square at most $2-2B_p$. Common grids allow comparisons of the added pairs by indices. The implementation retains a whole segment when an intersection consists of one endpoint.
+
+\subsection{Angular contraction}
+Let $X_{ij}$ be the first possible opposite chord segment when the two radial segment indices at a six-valent vertex are $i,j$. To compute it, evaluate the upper bounds of Certificate~\ref{cert:angles} at the upper radial product endpoints, respecting the original caps. Take the first opposite segment whose lower product endpoint is no larger than their minimum. Use $32$ if there is none. For the constant tables use the next applicable tabulated upper cap. All endpoint comparisons are rational.
+
+The table is nondecreasing in $i,j$, checked directly. If the two radial starting indices are $i,j$ and the opposite range is $[u,v)$, feasibility requires $X_{ij}<v$ and permits raising $u$ to $\max(u,X_{ij})$. With $j,v$ fixed, the first $k$ with $X_{kj}\ge v$ bounds the exclusive end of the first radial range. Use the same implication for the other range. The check in \file{Reference/day/work/check_tables.py} verifies the endpoint implications on $345$ opposite incidences of the $32$ nonempty graphs. Omitting these contractions at the first nodes only enlarges the domains.
+
+\begin{certificate}\label{cert:final}
+The $21$ grouped graph trees have $36\,955\,007$ nodes. There are $18\,477\,464$ strict energy comparisons with least excess over $U$ equal to
+\[
+ \frac{423352107}{8589934592000000000}>0
+\]
+and $50$ further leaves with no possible maximum. There is no unexamined branch.
+\end{certificate}
+
+\subsection{Why the finite traversal suffices}
+The files \file{Trees/complete/gNN.json} give the fragment structure, counts, margins and digests for each graph. The labels \file{NN} index the nonempty additions in the order of the target list, starting with zero. Here is the verification invariant in \file{Reference/day/work/verify.py}.
+
+Each fragment receives an ordered stack of boxes. The initial stack has the entire graph box. Remove its last box, impose the necessary interval conditions and try the integer comparison \eqref{eq:price}. If the box is neither impossible nor strictly excluded, select a pair and an interior segment boundary. Push both subranges, including their common endpoint. The factor and split proposals may use floating arithmetic and the parent's numerical data. An invalid cut fails the check. The initial fragments use just the maximum implications for contraction, and later fragments also use the angular implications.
+
+After its allotted steps, a fragment with no children must have an empty stack. A fragment with one child passes its complete nonempty stack. For two children cut the stack into two complementary nonempty consecutive parts and check both. Induction over the resulting finite tree shows that every original box is exhausted. The verifier starts all roots, regenerates all handoffs, verifies all counts and least margins, and requires zero pending subtrees. Hash comparisons check reproducibility of the integer factors and split streams. The inequalities and the stack invariant supply the proof. In particular there is no inference of coverage from the hashes or the numerical optimizer. As a consistency check the identity
+\[
+ 36\,955\,007+21=2(18\,477\,464+50)
+\]
+holds. The compact records omit the individual split stream and the matrices of factors at each leaf.
+
+\begin{proof}[Proof of global optimality and uniqueness]
+Let $Y$ be any global minimizer. The drawing, enumeration and energy comparisons give a labelling as in Certificate~\ref{cert:labels}. If $s>.40$, choose any added pair attaining $s$. Certificate~\ref{cert:upperbands} forces $s<.65$. By Certificate~\ref{cert:pilot} its marked case would have to remain in a grouped graph. Certificate~\ref{cert:final} excludes every such possibility. Hence $s\le.40$. Certificate~\ref{cert:force} forces entry to the coordinate box, and Certificate~\ref{cert:inner} and Lemma~\ref{lem:local} give congruence with $\X$. Since the minimum is attained, this proves both the global energy comparison and its equality statement.
+\end{proof}
+
+\section{Symmetries and faces}\label{sec:hull}
+The poles form the only antipodal pair. A half-turn on an outer ring cannot land on the other aligned pentagon, since five is odd. The middle pentagon also contains no antipodal pair. Thus any symmetry preserves the polar axis as a line. Its action in the perpendicular plane belongs to the dihedral group of the middle pentagon. All ten elements of that group also preserve the other pentagons. Reflection in the equator is independent. This gives exactly $D_{5h}$ of order twenty.
+
+The convex hull differs from the contact graph $A$. Its edges are $A$ together with the equatorial cycle. The triangular faces are
+\[
+ (P_+,U_j,U_{j+1}),\qquad (U_j,U_{j+1},M_j),\qquad
+ (U_j,M_{j-1},M_j)
+\]
+and their reflections in the equator, for $0\le j<5$.
+For $.60955\le h\le.60956$ the program \file{Reference/day/hull.py} tests one representative of each of the three types by radical enclosures. Given three vertices $x,y,z$, the other fourteen vertices $q$ have strictly the same sign of
+\[
+ ((y-x)\times(z-x))\cdot(q-x).
+\]
+Thus each triangle is a supporting face. Rotation and reflection supply all $30$. Each point is exposed by its own tangent plane. The $45$ distinct edges of the triangles attain the simple planar bound $3\cdot17-6$, and Euler's formula leaves no further face. This proves the remaining assertions of Theorem~\ref{thm:main}.
+
+\section{The numerical checks}\label{sec:replay}
+The numbers of accepted energy leaves have a simple interpretation. A leaf is a closed product of intervals on which the strict inequality in \eqref{eq:price} is verified with integer factors. One such inequality can account for a continuum of configurations. Table~\ref{tab:cost} counts just these leaves in the four subdivision stages. It excludes the single-box pass, the $50$ eliminations by the maximum condition and subdivisions internal to the other polynomial checks.
+
+\begin{table}[htbp]
+\caption{The four families of labelled subdivision trees.}\label{tab:cost}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison & Certificate & Trees & Energy leaves\\
+\midrule
+Graphs & \ref{cert:graphs}&$2\,205$&$600\,679$\\
+Upper bands & \ref{cert:upperbands}&$237$&$390\,658$\\
+Direct marked cases & \ref{cert:pilot}&$28$&$488\,945$\\
+Grouped graphs & \ref{cert:final}&$21$&$18\,477\,464$\\
+\midrule
+Total &&$2\,491$&$19\,957\,746$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent graph construction and the grouped graph check address two distinct coverage questions. The first is discrete. It verifies that every admissible map is excluded or isomorphic to a graph submitted to the subsequent comparisons. The second is continuous. It verifies that the surviving domains in products of intervals are exhausted by the cuts. Neither argument uses a generic-position hypothesis. Changing a strict inequality at a shared endpoint to a weak one in an enclosing box can only enlarge the family being tested.
+
+The exact calculations use integer and rational operations, outward rounding and, in the local comparison, Arb ball arithmetic. For example, the degree-$24$ Bernstein test for the counting inequalities uses scaled coefficient bounds of $2^{61}$, which are preserved under directed midpoint averaging. A loss bounded by the same quantity and products of the resulting numerators and denominators fit the signed $128$-bit comparisons. The labelled tests have the separate bounds of Section~\ref{sec:labelled}. The program uses a positive Gram factorization or an exact positivity test for each required positive matrix.
+
+The numerical parts that choose factors and splits are allowed to fail. If any proposed tree does not reconstruct, or any of its required lower bounds fails, the complete driver cannot report success. Thus the hardware and compiler can affect reproducibility and timing. Logs and checksums identify the data and run. The analytic arguments and the full set of verified inequalities together establish the result.
+
+\section*{Provenance}
+The analytic reductions use the equilibrium and labelled comparison methods of the proofs for fifteen and sixteen points~\cite{n15,n16}. The reference configuration, interval estimates and several structural tests were developed in earlier work on seventeen to thirty-two points. The independent graph construction and the rank comparison were adapted from work on eighteen points. All inequalities needed here are tested at seventeen points. No optimality result at another cardinality is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{cw}
+H.~Cohn and J.~Woo, \emph{Three-point bounds for energy minimization},
+\href{https://arxiv.org/abs/1103.0485}{arXiv:1103.0485}.
+\bibitem{n15}
+\emph{The Thomson problem for 15 points}, analytic arguments and reference certificates,
+\href{https://github.com/lukasliehr/Thomson-15-Points/tree/dfd99ebf0dd46cd001c20d7a79033d0934b56c69}{revision \texttt{dfd99eb}}.
+\bibitem{n16}
+\emph{The Thomson problem for 16 points}, analytic arguments and reference certificates,
+\href{https://github.com/lukasliehr/Thomson-16-Points/tree/094168ed9815742b62607a49b38f8a9c9fc9f3be}{revision \texttt{094168e}}.
+\bibitem{plantri}
+G.~Brinkmann and B.~D.~McKay, \emph{plantri}, version 5.8,
+\url{https://users.cecs.anu.edu.au/~bdm/plantri/}.
+\end{thebibliography}
+\end{document}

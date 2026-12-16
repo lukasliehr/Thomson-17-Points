@@ -1,0 +1,15 @@
+vertical 36 graphs. Opposite pairs by type and number of added spokes [(('equator/equator', 2), 16), (('pole/opposite-ring', 1), 148), (('ring/equator', 0), 296), (('upper/lower', 0), 32)]
+Tighter at cap 0.65 164 [('equator/equator', 16), ('pole/opposite-ring', 148)]
+equatorial 43 graphs. Opposite pairs by type and number of added spokes [(('equator/equator', 2), 41), (('pole/opposite-ring', 1), 114), (('ring/equator', 0), 228), (('upper/lower', 0), 82)]
+Tighter at cap 0.65 155 [('equator/equator', 41), ('pole/opposite-ring', 114)]
+PASS all labelled star incidences.
+380 uniform pole/opposite-ring and equator/equator bounds (micro) -134420 -230000
+395 uniform pole/opposite-ring and equator/equator bounds (micro) -121241 -230000
+400 uniform pole/opposite-ring and equator/equator bounds (micro) -116788 -230000
+430 uniform pole/opposite-ring and equator/equator bounds (micro) -89418 -230000
+440 uniform pole/opposite-ring and equator/equator bounds (micro) -80042 -230000
+450 uniform pole/opposite-ring and equator/equator bounds (micro) -70537 -230000
+500 uniform pole/opposite-ring and equator/equator bounds (micro) -20818 -230000
+550 uniform pole/opposite-ring and equator/equator bounds (micro) 32564 -203196
+600 uniform pole/opposite-ring and equator/equator bounds (micro) 90109 -92724
+650 uniform pole/opposite-ring and equator/equator bounds (micro) 152585 31220
