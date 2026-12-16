@@ -77,6 +77,6 @@ On a Linux machine with the [required dependencies](Certificates/README.md#requi
 bash Certificates/verify.sh 18
 ```
 
-The argument is the number of workers. A clean replay on an AMD EPYC 9355P using 18 workers took **1 hour 52 minutes 48 seconds**. The checker rebuilds the graph lists and regenerates the proposed factors and subdivisions. Integer, rational and interval tests certify the bounds. Changes in the processor or compiler can affect numerical reconstruction. The [verification guide](Certificates/README.md) explains how to interpret the result.
+The argument is the number of workers. A [clean replay](Certificates/Validation/README.md) of this repository on an AMD EPYC 9355P using 18 workers took **1 hour 21 minutes 38 seconds**. The checker rebuilds the graph lists and regenerates the proposed factors and subdivisions. Integer, rational and interval tests certify the bounds. Changes in the processor or compiler can affect numerical reconstruction. The [verification guide](Certificates/README.md) explains how to interpret the result.
 
 The proof builds on the methods used for [15 points](https://github.com/lukasliehr/Thomson-15-Points) and [16 points](https://github.com/lukasliehr/Thomson-16-Points). See the [source notes](Certificates/Reference/README.md#provenance) for the computational ingredients.
