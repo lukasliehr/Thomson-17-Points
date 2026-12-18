@@ -1,0 +1,179 @@
+import T17.TreeLateE13B1Part000
+import T17.TreeLateE13B1Part001
+import T17.TreeLateE13B1Part002
+namespace T17.Upper.E13B1
+open T17.Trees T17.Screen6
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 12000
+set_option Elab.async false
+
+def rest40 : List (Op ℕ) := []
+theorem ok40 : Verified root.catalog.good rest40 [] := nil_verified _
+
+def rest39 := ops39 ++ rest40
+theorem ok39 : Verified root.catalog.good rest39 start39 :=
+  prepend ops39 rest40 start39 endAt39 move39 price39 ok40
+
+def rest38 := ops38 ++ rest39
+theorem ok38 : Verified root.catalog.good rest38 start38 :=
+  prepend ops38 rest39 start38 endAt38 move38 price38 ok39
+
+def rest37 := ops37 ++ rest38
+theorem ok37 : Verified root.catalog.good rest37 start37 :=
+  prepend ops37 rest38 start37 endAt37 move37 price37 ok38
+
+def rest36 := ops36 ++ rest37
+theorem ok36 : Verified root.catalog.good rest36 start36 :=
+  prepend ops36 rest37 start36 endAt36 move36 price36 ok37
+
+def rest35 := ops35 ++ rest36
+theorem ok35 : Verified root.catalog.good rest35 start35 :=
+  prepend ops35 rest36 start35 endAt35 move35 price35 ok36
+
+def rest34 := ops34 ++ rest35
+theorem ok34 : Verified root.catalog.good rest34 start34 :=
+  prepend ops34 rest35 start34 endAt34 move34 price34 ok35
+
+def rest33 := ops33 ++ rest34
+theorem ok33 : Verified root.catalog.good rest33 start33 :=
+  prepend ops33 rest34 start33 endAt33 move33 price33 ok34
+
+def rest32 := ops32 ++ rest33
+theorem ok32 : Verified root.catalog.good rest32 start32 :=
+  prepend ops32 rest33 start32 endAt32 move32 price32 ok33
+
+def rest31 := ops31 ++ rest32
+theorem ok31 : Verified root.catalog.good rest31 start31 :=
+  prepend ops31 rest32 start31 endAt31 move31 price31 ok32
+
+def rest30 := ops30 ++ rest31
+theorem ok30 : Verified root.catalog.good rest30 start30 :=
+  prepend ops30 rest31 start30 endAt30 move30 price30 ok31
+
+def rest29 := ops29 ++ rest30
+theorem ok29 : Verified root.catalog.good rest29 start29 :=
+  prepend ops29 rest30 start29 endAt29 move29 price29 ok30
+
+def rest28 := ops28 ++ rest29
+theorem ok28 : Verified root.catalog.good rest28 start28 :=
+  prepend ops28 rest29 start28 endAt28 move28 price28 ok29
+
+def rest27 := ops27 ++ rest28
+theorem ok27 : Verified root.catalog.good rest27 start27 :=
+  prepend ops27 rest28 start27 endAt27 move27 price27 ok28
+
+def rest26 := ops26 ++ rest27
+theorem ok26 : Verified root.catalog.good rest26 start26 :=
+  prepend ops26 rest27 start26 endAt26 move26 price26 ok27
+
+def rest25 := ops25 ++ rest26
+theorem ok25 : Verified root.catalog.good rest25 start25 :=
+  prepend ops25 rest26 start25 endAt25 move25 price25 ok26
+
+def rest24 := ops24 ++ rest25
+theorem ok24 : Verified root.catalog.good rest24 start24 :=
+  prepend ops24 rest25 start24 endAt24 move24 price24 ok25
+
+def rest23 := ops23 ++ rest24
+theorem ok23 : Verified root.catalog.good rest23 start23 :=
+  prepend ops23 rest24 start23 endAt23 move23 price23 ok24
+
+def rest22 := ops22 ++ rest23
+theorem ok22 : Verified root.catalog.good rest22 start22 :=
+  prepend ops22 rest23 start22 endAt22 move22 price22 ok23
+
+def rest21 := ops21 ++ rest22
+theorem ok21 : Verified root.catalog.good rest21 start21 :=
+  prepend ops21 rest22 start21 endAt21 move21 price21 ok22
+
+def rest20 := ops20 ++ rest21
+theorem ok20 : Verified root.catalog.good rest20 start20 :=
+  prepend ops20 rest21 start20 endAt20 move20 price20 ok21
+
+def rest19 := ops19 ++ rest20
+theorem ok19 : Verified root.catalog.good rest19 start19 :=
+  prepend ops19 rest20 start19 endAt19 move19 price19 ok20
+
+def rest18 := ops18 ++ rest19
+theorem ok18 : Verified root.catalog.good rest18 start18 :=
+  prepend ops18 rest19 start18 endAt18 move18 price18 ok19
+
+def rest17 := ops17 ++ rest18
+theorem ok17 : Verified root.catalog.good rest17 start17 :=
+  prepend ops17 rest18 start17 endAt17 move17 price17 ok18
+
+def rest16 := ops16 ++ rest17
+theorem ok16 : Verified root.catalog.good rest16 start16 :=
+  prepend ops16 rest17 start16 endAt16 move16 price16 ok17
+
+def rest15 := ops15 ++ rest16
+theorem ok15 : Verified root.catalog.good rest15 start15 :=
+  prepend ops15 rest16 start15 endAt15 move15 price15 ok16
+
+def rest14 := ops14 ++ rest15
+theorem ok14 : Verified root.catalog.good rest14 start14 :=
+  prepend ops14 rest15 start14 endAt14 move14 price14 ok15
+
+def rest13 := ops13 ++ rest14
+theorem ok13 : Verified root.catalog.good rest13 start13 :=
+  prepend ops13 rest14 start13 endAt13 move13 price13 ok14
+
+def rest12 := ops12 ++ rest13
+theorem ok12 : Verified root.catalog.good rest12 start12 :=
+  prepend ops12 rest13 start12 endAt12 move12 price12 ok13
+
+def rest11 := ops11 ++ rest12
+theorem ok11 : Verified root.catalog.good rest11 start11 :=
+  prepend ops11 rest12 start11 endAt11 move11 price11 ok12
+
+def rest10 := ops10 ++ rest11
+theorem ok10 : Verified root.catalog.good rest10 start10 :=
+  prepend ops10 rest11 start10 endAt10 move10 price10 ok11
+
+def rest9 := ops9 ++ rest10
+theorem ok9 : Verified root.catalog.good rest9 start9 :=
+  prepend ops9 rest10 start9 endAt9 move9 price9 ok10
+
+def rest8 := ops8 ++ rest9
+theorem ok8 : Verified root.catalog.good rest8 start8 :=
+  prepend ops8 rest9 start8 endAt8 move8 price8 ok9
+
+def rest7 := ops7 ++ rest8
+theorem ok7 : Verified root.catalog.good rest7 start7 :=
+  prepend ops7 rest8 start7 endAt7 move7 price7 ok8
+
+def rest6 := ops6 ++ rest7
+theorem ok6 : Verified root.catalog.good rest6 start6 :=
+  prepend ops6 rest7 start6 endAt6 move6 price6 ok7
+
+def rest5 := ops5 ++ rest6
+theorem ok5 : Verified root.catalog.good rest5 start5 :=
+  prepend ops5 rest6 start5 endAt5 move5 price5 ok6
+
+def rest4 := ops4 ++ rest5
+theorem ok4 : Verified root.catalog.good rest4 start4 :=
+  prepend ops4 rest5 start4 endAt4 move4 price4 ok5
+
+def rest3 := ops3 ++ rest4
+theorem ok3 : Verified root.catalog.good rest3 start3 :=
+  prepend ops3 rest4 start3 endAt3 move3 price3 ok4
+
+def rest2 := ops2 ++ rest3
+theorem ok2 : Verified root.catalog.good rest2 start2 :=
+  prepend ops2 rest3 start2 endAt2 move2 price2 ok3
+
+def rest1 := ops1 ++ rest2
+theorem ok1 : Verified root.catalog.good rest1 start1 :=
+  prepend ops1 rest2 start1 endAt1 move1 price1 ok2
+
+def rest0 := ops0 ++ rest1
+theorem ok0 : Verified root.catalog.good rest0 start0 :=
+  prepend ops0 rest1 start0 endAt0 move0 price0 ok1
+
+def myCase : TreeCase := ⟨(false,13),1,0x1313524231344339341311121221133443324313124422111142549244111134331114442313341242411314433342421341343383314334411321314433113431312319,rest0⟩
+
+theorem valid : test myCase = true :=
+  (Bool.and_eq_true ..).mpr ⟨(Bool.and_eq_true ..).mpr ⟨(Bool.and_eq_true ..).mpr
+    ⟨decide_eq_true validSlots, correct⟩, ok0.1⟩, ok0.2⟩
+
+end T17.Upper.E13B1

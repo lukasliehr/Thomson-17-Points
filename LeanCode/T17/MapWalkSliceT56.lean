@@ -1,0 +1,49 @@
+import T17.MapWalkDash
+import T17.MapWalkSlice56
+
+/-! Original block 56, with 419 possible rows after exact score filtering. -/
+namespace T17.Maps.Walk
+set_option maxHeartbeats 0
+set_option maxRecDepth 24000
+set_option Elab.async false
+
+def active56 : List ℕ := [0x420070800004000000070001018602, 0x16c5100000ec040800002000000, 0x2c94a006462080d0000680000100, 0x62d8000016c000000000000000000000, 0x201000000000015981fec2ddf0005, 0xe43f2c0712cff7b800bc18008000, 0x3000008200000000000, 0xedd83bc010401c16747f6c3f20000600, 0xfbd644b27788060000d83f9e1dedfa08, 0x438801166dd878b004919a99b8bcbee, 0x4000560000000008add4d0ecc030, 0x50800001a000000400000000000000, 0x2f000000198000000000000000000, 0xb3202f010000000000000000000000, 0x602ef2f5658770000000020bb079a0b4, 0x61098000000000001a00800000000000]
+theorem clip56_0 : secondTest 128 (rows56.getD 0 0) 3001156497401436835861028338541897218 342700505831600367686931206602065410 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_1 : secondTest 128 (rows56.getD 1 0) 29025051646366954900577912356864 28864119441259855464839952465920 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_2 : secondTest 128 (rows56.getD 2 0) 13293184238393121502529033499429699848 904201315799076185046388372930816 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_3 : secondTest 128 (rows56.getD 3 0) 132715107713666858237245847038152671232 131385879715406062285771279428074078208 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_4 : secondTest 128 (rows56.getD 4 0) 10404876126673309077988861255024653 10404876126673308483513710408564741 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_5 : secondTest 128 (rows56.getD 5 0) 4639555633718943076451817103593472 4629394389762731309146637105922048 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_6 : secondTest 128 (rows56.getD 6 0) 42535295865117322100024990887208550400 14167101735593121415168 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_7 : secondTest 128 (rows56.getD 7 0) 340075886928076035063695149457809082112 316149783001471666883353985929088861696 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_8 : secondTest 128 (rows56.getD 8 0) 334748771852816650608024079094165405624 334748771813199471478469436915919485448 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_9 : secondTest 128 (rows56.getD 9 0) 5610689209684551979373739947242277886 5610278134360927686626159968788401134 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_10 : secondTest 128 (rows56.getD 10 0) 1298110753207678942129928889221170 1298100830344551545251463777009712 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_11 : secondTest 128 (rows56.getD 11 0) 417995309968455942152612565311553536 417979897614966765344621067331698688 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_12 : secondTest 128 (rows56.getD 12 0) 15252372024024044985223566537523200 15252372023872781683819148214272000 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_13 : secondTest 128 (rows56.getD 13 0) 171071581917455145594751992788938653696 930073898818174179205737120261996544 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_14 : secondTest 128 (rows56.getD 14 0) 127937930085361117611118165618002079926 127849661036290145451333096800417063092 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip56_15 : secondTest 128 (rows56.getD 15 0) 150916866601020861652290188409617514496 128984442411292920536013962744795496448 = true := by rw [← trimTest_eq]; decide +kernel
+
+theorem trim56 : trimmed high56 kept56 active56 := by
+  intro i hi
+  have he : i < 16 := hi
+  interval_cases i
+  · exact clip56_0
+  · exact clip56_1
+  · exact clip56_2
+  · exact clip56_3
+  · exact clip56_4
+  · exact clip56_5
+  · exact clip56_6
+  · exact clip56_7
+  · exact clip56_8
+  · exact clip56_9
+  · exact clip56_10
+  · exact clip56_11
+  · exact clip56_12
+  · exact clip56_13
+  · exact clip56_14
+  · exact clip56_15
+
+end T17.Maps.Walk

@@ -1,0 +1,1506 @@
+import T17.MapBlock14_0000
+import T17.MapBlock14_0001
+import T17.MapBlock14_0002
+import T17.MapBlock14_0003
+import T17.MapBlock14_0004
+import T17.MapBlock14_0005
+import T17.MapBlock14_0006
+import T17.MapBlock14_0007
+import T17.MapBlock14_0008
+import T17.MapBlock14_0009
+import T17.MapBlock14_0010
+import T17.MapBlock14_0011
+import T17.MapBlock14_0012
+import T17.MapBlock14_0013
+import T17.MapBlock14_0014
+import T17.MapBlock14_0015
+import T17.MapBlock14_0016
+import T17.MapBlock14_0017
+import T17.MapBlock14_0018
+import T17.MapBlock14_0019
+import T17.MapBlock14_0020
+import T17.MapBlock14_0021
+import T17.MapBlock14_0022
+import T17.MapBlock14_0023
+import T17.MapBlock14_0024
+import T17.MapBlock14_0025
+import T17.MapBlock14_0026
+import T17.MapBlock14_0027
+import T17.MapBlock14_0028
+import T17.MapBlock14_0029
+import T17.MapBlock14_0030
+import T17.MapBlock14_0031
+import T17.MapBlock14_0032
+import T17.MapBlock14_0033
+import T17.MapBlock14_0034
+import T17.MapBlock14_0035
+import T17.MapBlock14_0036
+import T17.MapBlock14_0037
+import T17.MapBlock14_0038
+import T17.MapBlock14_0039
+import T17.MapBlock14_0040
+import T17.MapBlock14_0041
+import T17.MapBlock14_0042
+import T17.MapBlock14_0043
+import T17.MapBlock14_0044
+import T17.MapBlock14_0045
+import T17.MapBlock14_0046
+import T17.MapBlock14_0047
+import T17.MapBlock14_0048
+import T17.MapBlock14_0049
+import T17.MapBlock14_0050
+import T17.MapBlock14_0051
+import T17.MapBlock14_0052
+import T17.MapBlock14_0053
+import T17.MapBlock14_0054
+import T17.MapBlock14_0055
+import T17.MapBlock14_0056
+import T17.MapBlock14_0057
+import T17.MapBlock14_0058
+import T17.MapBlock14_0059
+import T17.MapBlock14_0060
+import T17.MapBlock14_0061
+import T17.MapBlock14_0062
+import T17.MapBlock14_0063
+import T17.MapBlock14_0064
+import T17.MapBlock14_0065
+import T17.MapBlock14_0066
+import T17.MapBlock14_0067
+import T17.MapBlock14_0068
+import T17.MapBlock14_0069
+import T17.MapBlock14_0070
+import T17.MapBlock14_0071
+import T17.MapBlock14_0072
+import T17.MapBlock14_0073
+import T17.MapBlock14_0074
+import T17.MapBlock14_0075
+import T17.MapBlock14_0076
+import T17.MapBlock14_0077
+import T17.MapBlock14_0078
+import T17.MapBlock14_0079
+import T17.MapBlock14_0080
+import T17.MapBlock14_0081
+import T17.MapBlock14_0082
+import T17.MapBlock14_0083
+import T17.MapBlock14_0084
+import T17.MapBlock14_0085
+import T17.MapBlock14_0086
+import T17.MapBlock14_0087
+import T17.MapBlock14_0088
+import T17.MapBlock14_0089
+import T17.MapBlock14_0090
+import T17.MapBlock14_0091
+import T17.MapBlock14_0092
+import T17.MapBlock14_0093
+import T17.MapBlock14_0094
+import T17.MapBlock14_0095
+import T17.MapBlock14_0096
+import T17.MapBlock14_0097
+import T17.MapBlock14_0098
+import T17.MapBlock14_0099
+import T17.MapBlock14_0100
+import T17.MapBlock14_0101
+import T17.MapBlock14_0102
+import T17.MapBlock14_0103
+import T17.MapBlock14_0104
+import T17.MapBlock14_0105
+import T17.MapBlock14_0106
+import T17.MapBlock14_0107
+import T17.MapBlock14_0108
+import T17.MapBlock14_0109
+import T17.MapBlock14_0110
+import T17.MapBlock14_0111
+import T17.MapBlock14_0112
+import T17.MapBlock14_0113
+import T17.MapLayout14_000
+import T17.MapLayout14_001
+import T17.MapLayout14_002
+import T17.MapLayout14_003
+import T17.MapLayout14_004
+import T17.MapLayout14_005
+import T17.MapLayout14_006
+import T17.MapLayout14_007
+import T17.MapLayout14_008
+import T17.MapLayout14_009
+import T17.MapLayout14_010
+import T17.MapLayout14_011
+import T17.MapLayout14_012
+import T17.MapLayout14_013
+import T17.MapLayout14_014
+import T17.MapLayout14_015
+noncomputable section
+open CAP.Enum
+namespace T17.Maps.Layers
+set_option maxHeartbeats 18000000
+set_option maxRecDepth 30000
+def input14 : List Row := [item14_0, item14_1, item14_2, item14_3, item14_4, item14_5, item14_6, item14_7, item14_8, item14_9, item14_10, item14_11, item14_12, item14_13, item14_14, item14_15, item14_16, item14_17, item14_18, item14_19, item14_20, item14_21, item14_22, item14_23, item14_24, item14_25, item14_26, item14_27, item14_28, item14_29, item14_30, item14_31, item14_32, item14_33, item14_34, item14_35, item14_36, item14_37, item14_38, item14_39, item14_40, item14_41, item14_42, item14_43, item14_44, item14_45, item14_46, item14_47, item14_48, item14_49, item14_50, item14_51, item14_52, item14_53, item14_54, item14_55, item14_56, item14_57, item14_58, item14_59, item14_60, item14_61, item14_62, item14_63, item14_64, item14_65, item14_66, item14_67, item14_68, item14_69, item14_70, item14_71, item14_72, item14_73, item14_74, item14_75, item14_76, item14_77, item14_78, item14_79, item14_80, item14_81, item14_82, item14_83, item14_84, item14_85, item14_86, item14_87, item14_88, item14_89, item14_90, item14_91, item14_92, item14_93, item14_94, item14_95, item14_96, item14_97, item14_98, item14_99, item14_100, item14_101, item14_102, item14_103, item14_104, item14_105, item14_106, item14_107, item14_108, item14_109, item14_110, item14_111, item14_112, item14_113, item14_114, item14_115, item14_116, item14_117, item14_118, item14_119, item14_120, item14_121, item14_122, item14_123, item14_124, item14_125, item14_126, item14_127, item14_128, item14_129, item14_130, item14_131, item14_132, item14_133, item14_134, item14_135, item14_136, item14_137, item14_138, item14_139, item14_140, item14_141, item14_142, item14_143, item14_144, item14_145, item14_146, item14_147, item14_148, item14_149, item14_150, item14_151, item14_152, item14_153, item14_154, item14_155, item14_156, item14_157, item14_158, item14_159, item14_160, item14_161, item14_162, item14_163, item14_164, item14_165, item14_166, item14_167, item14_168, item14_169, item14_170, item14_171, item14_172, item14_173, item14_174, item14_175, item14_176, item14_177, item14_178, item14_179, item14_180, item14_181, item14_182, item14_183, item14_184, item14_185, item14_186, item14_187, item14_188, item14_189, item14_190, item14_191, item14_192, item14_193, item14_194, item14_195, item14_196, item14_197, item14_198, item14_199, item14_200, item14_201, item14_202, item14_203, item14_204, item14_205, item14_206, item14_207, item14_208, item14_209, item14_210, item14_211, item14_212, item14_213, item14_214, item14_215, item14_216, item14_217, item14_218, item14_219, item14_220, item14_221, item14_222, item14_223, item14_224, item14_225, item14_226, item14_227, item14_228, item14_229, item14_230, item14_231, item14_232, item14_233, item14_234, item14_235, item14_236, item14_237, item14_238, item14_239, item14_240, item14_241, item14_242, item14_243, item14_244, item14_245, item14_246, item14_247, item14_248, item14_249, item14_250, item14_251, item14_252, item14_253, item14_254, item14_255, item14_256, item14_257, item14_258, item14_259, item14_260, item14_261, item14_262, item14_263, item14_264, item14_265, item14_266, item14_267, item14_268, item14_269, item14_270, item14_271, item14_272, item14_273, item14_274, item14_275, item14_276, item14_277, item14_278, item14_279, item14_280, item14_281, item14_282, item14_283, item14_284, item14_285, item14_286, item14_287, item14_288, item14_289, item14_290, item14_291, item14_292, item14_293, item14_294, item14_295, item14_296, item14_297, item14_298, item14_299, item14_300, item14_301, item14_302, item14_303, item14_304, item14_305, item14_306, item14_307, item14_308, item14_309, item14_310, item14_311, item14_312, item14_313, item14_314, item14_315, item14_316, item14_317, item14_318, item14_319, item14_320, item14_321, item14_322, item14_323, item14_324, item14_325, item14_326, item14_327, item14_328, item14_329, item14_330, item14_331, item14_332, item14_333, item14_334, item14_335, item14_336, item14_337, item14_338, item14_339, item14_340, item14_341, item14_342, item14_343, item14_344, item14_345, item14_346, item14_347, item14_348, item14_349, item14_350, item14_351, item14_352, item14_353, item14_354, item14_355, item14_356, item14_357, item14_358, item14_359, item14_360, item14_361, item14_362, item14_363, item14_364, item14_365, item14_366, item14_367, item14_368, item14_369, item14_370, item14_371, item14_372, item14_373, item14_374, item14_375, item14_376, item14_377, item14_378, item14_379, item14_380, item14_381, item14_382, item14_383, item14_384, item14_385, item14_386, item14_387, item14_388, item14_389, item14_390, item14_391, item14_392, item14_393, item14_394, item14_395, item14_396, item14_397, item14_398, item14_399, item14_400, item14_401, item14_402, item14_403, item14_404, item14_405, item14_406, item14_407, item14_408, item14_409, item14_410, item14_411, item14_412, item14_413, item14_414, item14_415, item14_416, item14_417, item14_418, item14_419, item14_420, item14_421, item14_422, item14_423, item14_424, item14_425, item14_426, item14_427, item14_428, item14_429, item14_430, item14_431, item14_432, item14_433, item14_434, item14_435, item14_436, item14_437, item14_438, item14_439, item14_440, item14_441, item14_442, item14_443, item14_444, item14_445, item14_446, item14_447, item14_448, item14_449, item14_450, item14_451, item14_452, item14_453, item14_454, item14_455, item14_456, item14_457, item14_458, item14_459, item14_460, item14_461, item14_462, item14_463, item14_464, item14_465, item14_466, item14_467, item14_468, item14_469, item14_470, item14_471, item14_472, item14_473, item14_474, item14_475, item14_476, item14_477, item14_478, item14_479, item14_480, item14_481, item14_482, item14_483, item14_484, item14_485, item14_486, item14_487, item14_488, item14_489, item14_490, item14_491, item14_492, item14_493, item14_494, item14_495, item14_496, item14_497, item14_498, item14_499, item14_500, item14_501, item14_502, item14_503, item14_504, item14_505, item14_506, item14_507, item14_508, item14_509, item14_510, item14_511, item14_512, item14_513, item14_514, item14_515, item14_516, item14_517, item14_518, item14_519, item14_520, item14_521, item14_522, item14_523, item14_524, item14_525, item14_526, item14_527, item14_528, item14_529, item14_530, item14_531, item14_532, item14_533, item14_534, item14_535, item14_536, item14_537, item14_538, item14_539, item14_540, item14_541, item14_542, item14_543, item14_544, item14_545, item14_546, item14_547, item14_548, item14_549, item14_550, item14_551, item14_552, item14_553, item14_554, item14_555, item14_556, item14_557, item14_558, item14_559, item14_560, item14_561, item14_562, item14_563, item14_564, item14_565, item14_566, item14_567, item14_568, item14_569, item14_570, item14_571, item14_572, item14_573, item14_574, item14_575, item14_576, item14_577, item14_578, item14_579, item14_580, item14_581, item14_582, item14_583, item14_584, item14_585, item14_586, item14_587, item14_588, item14_589, item14_590, item14_591, item14_592, item14_593, item14_594, item14_595, item14_596, item14_597, item14_598, item14_599, item14_600, item14_601, item14_602, item14_603, item14_604, item14_605, item14_606, item14_607, item14_608, item14_609, item14_610, item14_611, item14_612, item14_613, item14_614, item14_615, item14_616, item14_617, item14_618, item14_619, item14_620, item14_621, item14_622, item14_623, item14_624, item14_625, item14_626, item14_627, item14_628, item14_629, item14_630, item14_631, item14_632, item14_633, item14_634, item14_635, item14_636, item14_637, item14_638, item14_639, item14_640, item14_641, item14_642, item14_643, item14_644, item14_645, item14_646, item14_647, item14_648, item14_649, item14_650, item14_651, item14_652, item14_653, item14_654, item14_655, item14_656, item14_657, item14_658, item14_659, item14_660, item14_661, item14_662, item14_663, item14_664, item14_665, item14_666, item14_667, item14_668, item14_669, item14_670, item14_671, item14_672, item14_673, item14_674, item14_675, item14_676, item14_677, item14_678, item14_679, item14_680, item14_681, item14_682, item14_683, item14_684, item14_685, item14_686, item14_687, item14_688, item14_689, item14_690, item14_691, item14_692, item14_693, item14_694, item14_695, item14_696, item14_697, item14_698, item14_699, item14_700, item14_701, item14_702, item14_703, item14_704, item14_705, item14_706, item14_707, item14_708, item14_709, item14_710, item14_711, item14_712, item14_713, item14_714, item14_715, item14_716, item14_717, item14_718, item14_719, item14_720, item14_721, item14_722, item14_723, item14_724, item14_725, item14_726, item14_727, item14_728, item14_729, item14_730, item14_731, item14_732, item14_733, item14_734, item14_735, item14_736, item14_737, item14_738, item14_739, item14_740, item14_741, item14_742, item14_743, item14_744, item14_745, item14_746, item14_747, item14_748, item14_749, item14_750, item14_751, item14_752, item14_753, item14_754, item14_755, item14_756, item14_757, item14_758, item14_759, item14_760, item14_761, item14_762, item14_763, item14_764, item14_765, item14_766, item14_767, item14_768, item14_769, item14_770, item14_771, item14_772, item14_773, item14_774, item14_775, item14_776, item14_777, item14_778, item14_779, item14_780, item14_781, item14_782, item14_783, item14_784, item14_785, item14_786, item14_787, item14_788, item14_789, item14_790, item14_791, item14_792, item14_793, item14_794, item14_795, item14_796, item14_797, item14_798, item14_799, item14_800, item14_801, item14_802, item14_803, item14_804, item14_805, item14_806, item14_807, item14_808, item14_809, item14_810, item14_811, item14_812, item14_813, item14_814, item14_815, item14_816, item14_817, item14_818, item14_819, item14_820, item14_821, item14_822, item14_823, item14_824, item14_825, item14_826, item14_827, item14_828, item14_829, item14_830, item14_831, item14_832, item14_833, item14_834, item14_835, item14_836, item14_837, item14_838, item14_839, item14_840, item14_841, item14_842, item14_843, item14_844, item14_845, item14_846, item14_847, item14_848, item14_849, item14_850, item14_851, item14_852, item14_853, item14_854, item14_855, item14_856, item14_857, item14_858, item14_859, item14_860, item14_861, item14_862, item14_863, item14_864, item14_865, item14_866, item14_867, item14_868, item14_869, item14_870, item14_871, item14_872, item14_873, item14_874, item14_875, item14_876, item14_877, item14_878, item14_879, item14_880, item14_881, item14_882, item14_883, item14_884, item14_885, item14_886, item14_887, item14_888, item14_889, item14_890, item14_891, item14_892, item14_893, item14_894, item14_895, item14_896, item14_897, item14_898, item14_899, item14_900, item14_901, item14_902, item14_903, item14_904, item14_905, item14_906, item14_907, item14_908, item14_909, item14_910, item14_911, item14_912, item14_913, item14_914, item14_915, item14_916, item14_917, item14_918, item14_919, item14_920, item14_921, item14_922, item14_923, item14_924, item14_925, item14_926, item14_927, item14_928, item14_929, item14_930, item14_931, item14_932, item14_933, item14_934, item14_935, item14_936, item14_937, item14_938, item14_939, item14_940, item14_941, item14_942, item14_943, item14_944, item14_945, item14_946, item14_947, item14_948, item14_949, item14_950, item14_951, item14_952, item14_953, item14_954, item14_955, item14_956, item14_957, item14_958, item14_959, item14_960, item14_961, item14_962, item14_963, item14_964, item14_965, item14_966, item14_967, item14_968, item14_969, item14_970, item14_971, item14_972, item14_973, item14_974, item14_975, item14_976, item14_977, item14_978, item14_979, item14_980, item14_981, item14_982, item14_983, item14_984, item14_985, item14_986, item14_987, item14_988, item14_989, item14_990, item14_991, item14_992, item14_993, item14_994, item14_995, item14_996, item14_997, item14_998, item14_999, item14_1000, item14_1001, item14_1002, item14_1003, item14_1004, item14_1005, item14_1006, item14_1007, item14_1008, item14_1009, item14_1010, item14_1011, item14_1012, item14_1013, item14_1014, item14_1015, item14_1016, item14_1017, item14_1018, item14_1019, item14_1020, item14_1021, item14_1022, item14_1023, item14_1024, item14_1025, item14_1026, item14_1027, item14_1028, item14_1029, item14_1030, item14_1031, item14_1032, item14_1033, item14_1034, item14_1035, item14_1036, item14_1037, item14_1038, item14_1039, item14_1040, item14_1041, item14_1042, item14_1043, item14_1044, item14_1045, item14_1046, item14_1047, item14_1048, item14_1049, item14_1050, item14_1051, item14_1052, item14_1053, item14_1054, item14_1055, item14_1056, item14_1057, item14_1058, item14_1059, item14_1060, item14_1061, item14_1062, item14_1063, item14_1064, item14_1065, item14_1066, item14_1067, item14_1068, item14_1069, item14_1070, item14_1071, item14_1072, item14_1073, item14_1074, item14_1075, item14_1076, item14_1077, item14_1078, item14_1079, item14_1080, item14_1081, item14_1082, item14_1083, item14_1084, item14_1085, item14_1086, item14_1087, item14_1088, item14_1089, item14_1090, item14_1091, item14_1092, item14_1093, item14_1094, item14_1095, item14_1096, item14_1097, item14_1098, item14_1099, item14_1100, item14_1101, item14_1102, item14_1103, item14_1104, item14_1105, item14_1106, item14_1107, item14_1108, item14_1109, item14_1110, item14_1111, item14_1112, item14_1113, item14_1114, item14_1115, item14_1116, item14_1117, item14_1118, item14_1119, item14_1120, item14_1121, item14_1122, item14_1123, item14_1124, item14_1125, item14_1126, item14_1127, item14_1128, item14_1129, item14_1130, item14_1131, item14_1132, item14_1133, item14_1134, item14_1135, item14_1136, item14_1137, item14_1138, item14_1139, item14_1140, item14_1141, item14_1142, item14_1143, item14_1144, item14_1145, item14_1146, item14_1147, item14_1148, item14_1149, item14_1150, item14_1151, item14_1152, item14_1153, item14_1154, item14_1155, item14_1156, item14_1157, item14_1158, item14_1159, item14_1160, item14_1161, item14_1162, item14_1163, item14_1164, item14_1165, item14_1166, item14_1167, item14_1168, item14_1169, item14_1170, item14_1171, item14_1172, item14_1173, item14_1174, item14_1175, item14_1176, item14_1177, item14_1178, item14_1179, item14_1180, item14_1181, item14_1182, item14_1183, item14_1184, item14_1185, item14_1186, item14_1187, item14_1188, item14_1189, item14_1190, item14_1191, item14_1192, item14_1193, item14_1194, item14_1195, item14_1196, item14_1197, item14_1198, item14_1199, item14_1200, item14_1201, item14_1202, item14_1203, item14_1204, item14_1205, item14_1206, item14_1207, item14_1208, item14_1209, item14_1210, item14_1211, item14_1212, item14_1213, item14_1214, item14_1215, item14_1216, item14_1217, item14_1218, item14_1219, item14_1220, item14_1221, item14_1222, item14_1223, item14_1224, item14_1225, item14_1226, item14_1227, item14_1228, item14_1229, item14_1230, item14_1231, item14_1232, item14_1233, item14_1234, item14_1235, item14_1236, item14_1237, item14_1238, item14_1239, item14_1240, item14_1241, item14_1242, item14_1243, item14_1244, item14_1245, item14_1246, item14_1247, item14_1248, item14_1249, item14_1250, item14_1251, item14_1252, item14_1253, item14_1254, item14_1255, item14_1256, item14_1257, item14_1258, item14_1259, item14_1260, item14_1261, item14_1262, item14_1263, item14_1264, item14_1265, item14_1266, item14_1267, item14_1268, item14_1269, item14_1270, item14_1271, item14_1272, item14_1273, item14_1274, item14_1275, item14_1276, item14_1277, item14_1278, item14_1279, item14_1280, item14_1281, item14_1282, item14_1283, item14_1284, item14_1285, item14_1286, item14_1287, item14_1288, item14_1289, item14_1290, item14_1291, item14_1292, item14_1293, item14_1294, item14_1295, item14_1296, item14_1297, item14_1298, item14_1299, item14_1300, item14_1301, item14_1302, item14_1303, item14_1304, item14_1305, item14_1306, item14_1307, item14_1308, item14_1309, item14_1310, item14_1311, item14_1312, item14_1313, item14_1314, item14_1315, item14_1316, item14_1317, item14_1318, item14_1319, item14_1320, item14_1321, item14_1322, item14_1323, item14_1324, item14_1325, item14_1326, item14_1327, item14_1328, item14_1329, item14_1330, item14_1331, item14_1332, item14_1333, item14_1334, item14_1335, item14_1336, item14_1337, item14_1338, item14_1339, item14_1340, item14_1341, item14_1342, item14_1343, item14_1344, item14_1345, item14_1346, item14_1347, item14_1348, item14_1349, item14_1350, item14_1351, item14_1352, item14_1353, item14_1354, item14_1355, item14_1356]
+
+private theorem onCons {x : Row} {l : List Row}
+    (a : lookupRow table14 14 x = true) (b : allList (lookupRow table14 14) l = true) :
+    allList (lookupRow table14 14) (x::l) = true := Bool.and_eq_true_iff.mpr ⟨a,b⟩
+theorem accepted14 : allList (lookupRow table14 14) input14 = true :=
+  onCons ok14_0 (
+  onCons ok14_1 (
+  onCons ok14_2 (
+  onCons ok14_3 (
+  onCons ok14_4 (
+  onCons ok14_5 (
+  onCons ok14_6 (
+  onCons ok14_7 (
+  onCons ok14_8 (
+  onCons ok14_9 (
+  onCons ok14_10 (
+  onCons ok14_11 (
+  onCons ok14_12 (
+  onCons ok14_13 (
+  onCons ok14_14 (
+  onCons ok14_15 (
+  onCons ok14_16 (
+  onCons ok14_17 (
+  onCons ok14_18 (
+  onCons ok14_19 (
+  onCons ok14_20 (
+  onCons ok14_21 (
+  onCons ok14_22 (
+  onCons ok14_23 (
+  onCons ok14_24 (
+  onCons ok14_25 (
+  onCons ok14_26 (
+  onCons ok14_27 (
+  onCons ok14_28 (
+  onCons ok14_29 (
+  onCons ok14_30 (
+  onCons ok14_31 (
+  onCons ok14_32 (
+  onCons ok14_33 (
+  onCons ok14_34 (
+  onCons ok14_35 (
+  onCons ok14_36 (
+  onCons ok14_37 (
+  onCons ok14_38 (
+  onCons ok14_39 (
+  onCons ok14_40 (
+  onCons ok14_41 (
+  onCons ok14_42 (
+  onCons ok14_43 (
+  onCons ok14_44 (
+  onCons ok14_45 (
+  onCons ok14_46 (
+  onCons ok14_47 (
+  onCons ok14_48 (
+  onCons ok14_49 (
+  onCons ok14_50 (
+  onCons ok14_51 (
+  onCons ok14_52 (
+  onCons ok14_53 (
+  onCons ok14_54 (
+  onCons ok14_55 (
+  onCons ok14_56 (
+  onCons ok14_57 (
+  onCons ok14_58 (
+  onCons ok14_59 (
+  onCons ok14_60 (
+  onCons ok14_61 (
+  onCons ok14_62 (
+  onCons ok14_63 (
+  onCons ok14_64 (
+  onCons ok14_65 (
+  onCons ok14_66 (
+  onCons ok14_67 (
+  onCons ok14_68 (
+  onCons ok14_69 (
+  onCons ok14_70 (
+  onCons ok14_71 (
+  onCons ok14_72 (
+  onCons ok14_73 (
+  onCons ok14_74 (
+  onCons ok14_75 (
+  onCons ok14_76 (
+  onCons ok14_77 (
+  onCons ok14_78 (
+  onCons ok14_79 (
+  onCons ok14_80 (
+  onCons ok14_81 (
+  onCons ok14_82 (
+  onCons ok14_83 (
+  onCons ok14_84 (
+  onCons ok14_85 (
+  onCons ok14_86 (
+  onCons ok14_87 (
+  onCons ok14_88 (
+  onCons ok14_89 (
+  onCons ok14_90 (
+  onCons ok14_91 (
+  onCons ok14_92 (
+  onCons ok14_93 (
+  onCons ok14_94 (
+  onCons ok14_95 (
+  onCons ok14_96 (
+  onCons ok14_97 (
+  onCons ok14_98 (
+  onCons ok14_99 (
+  onCons ok14_100 (
+  onCons ok14_101 (
+  onCons ok14_102 (
+  onCons ok14_103 (
+  onCons ok14_104 (
+  onCons ok14_105 (
+  onCons ok14_106 (
+  onCons ok14_107 (
+  onCons ok14_108 (
+  onCons ok14_109 (
+  onCons ok14_110 (
+  onCons ok14_111 (
+  onCons ok14_112 (
+  onCons ok14_113 (
+  onCons ok14_114 (
+  onCons ok14_115 (
+  onCons ok14_116 (
+  onCons ok14_117 (
+  onCons ok14_118 (
+  onCons ok14_119 (
+  onCons ok14_120 (
+  onCons ok14_121 (
+  onCons ok14_122 (
+  onCons ok14_123 (
+  onCons ok14_124 (
+  onCons ok14_125 (
+  onCons ok14_126 (
+  onCons ok14_127 (
+  onCons ok14_128 (
+  onCons ok14_129 (
+  onCons ok14_130 (
+  onCons ok14_131 (
+  onCons ok14_132 (
+  onCons ok14_133 (
+  onCons ok14_134 (
+  onCons ok14_135 (
+  onCons ok14_136 (
+  onCons ok14_137 (
+  onCons ok14_138 (
+  onCons ok14_139 (
+  onCons ok14_140 (
+  onCons ok14_141 (
+  onCons ok14_142 (
+  onCons ok14_143 (
+  onCons ok14_144 (
+  onCons ok14_145 (
+  onCons ok14_146 (
+  onCons ok14_147 (
+  onCons ok14_148 (
+  onCons ok14_149 (
+  onCons ok14_150 (
+  onCons ok14_151 (
+  onCons ok14_152 (
+  onCons ok14_153 (
+  onCons ok14_154 (
+  onCons ok14_155 (
+  onCons ok14_156 (
+  onCons ok14_157 (
+  onCons ok14_158 (
+  onCons ok14_159 (
+  onCons ok14_160 (
+  onCons ok14_161 (
+  onCons ok14_162 (
+  onCons ok14_163 (
+  onCons ok14_164 (
+  onCons ok14_165 (
+  onCons ok14_166 (
+  onCons ok14_167 (
+  onCons ok14_168 (
+  onCons ok14_169 (
+  onCons ok14_170 (
+  onCons ok14_171 (
+  onCons ok14_172 (
+  onCons ok14_173 (
+  onCons ok14_174 (
+  onCons ok14_175 (
+  onCons ok14_176 (
+  onCons ok14_177 (
+  onCons ok14_178 (
+  onCons ok14_179 (
+  onCons ok14_180 (
+  onCons ok14_181 (
+  onCons ok14_182 (
+  onCons ok14_183 (
+  onCons ok14_184 (
+  onCons ok14_185 (
+  onCons ok14_186 (
+  onCons ok14_187 (
+  onCons ok14_188 (
+  onCons ok14_189 (
+  onCons ok14_190 (
+  onCons ok14_191 (
+  onCons ok14_192 (
+  onCons ok14_193 (
+  onCons ok14_194 (
+  onCons ok14_195 (
+  onCons ok14_196 (
+  onCons ok14_197 (
+  onCons ok14_198 (
+  onCons ok14_199 (
+  onCons ok14_200 (
+  onCons ok14_201 (
+  onCons ok14_202 (
+  onCons ok14_203 (
+  onCons ok14_204 (
+  onCons ok14_205 (
+  onCons ok14_206 (
+  onCons ok14_207 (
+  onCons ok14_208 (
+  onCons ok14_209 (
+  onCons ok14_210 (
+  onCons ok14_211 (
+  onCons ok14_212 (
+  onCons ok14_213 (
+  onCons ok14_214 (
+  onCons ok14_215 (
+  onCons ok14_216 (
+  onCons ok14_217 (
+  onCons ok14_218 (
+  onCons ok14_219 (
+  onCons ok14_220 (
+  onCons ok14_221 (
+  onCons ok14_222 (
+  onCons ok14_223 (
+  onCons ok14_224 (
+  onCons ok14_225 (
+  onCons ok14_226 (
+  onCons ok14_227 (
+  onCons ok14_228 (
+  onCons ok14_229 (
+  onCons ok14_230 (
+  onCons ok14_231 (
+  onCons ok14_232 (
+  onCons ok14_233 (
+  onCons ok14_234 (
+  onCons ok14_235 (
+  onCons ok14_236 (
+  onCons ok14_237 (
+  onCons ok14_238 (
+  onCons ok14_239 (
+  onCons ok14_240 (
+  onCons ok14_241 (
+  onCons ok14_242 (
+  onCons ok14_243 (
+  onCons ok14_244 (
+  onCons ok14_245 (
+  onCons ok14_246 (
+  onCons ok14_247 (
+  onCons ok14_248 (
+  onCons ok14_249 (
+  onCons ok14_250 (
+  onCons ok14_251 (
+  onCons ok14_252 (
+  onCons ok14_253 (
+  onCons ok14_254 (
+  onCons ok14_255 (
+  onCons ok14_256 (
+  onCons ok14_257 (
+  onCons ok14_258 (
+  onCons ok14_259 (
+  onCons ok14_260 (
+  onCons ok14_261 (
+  onCons ok14_262 (
+  onCons ok14_263 (
+  onCons ok14_264 (
+  onCons ok14_265 (
+  onCons ok14_266 (
+  onCons ok14_267 (
+  onCons ok14_268 (
+  onCons ok14_269 (
+  onCons ok14_270 (
+  onCons ok14_271 (
+  onCons ok14_272 (
+  onCons ok14_273 (
+  onCons ok14_274 (
+  onCons ok14_275 (
+  onCons ok14_276 (
+  onCons ok14_277 (
+  onCons ok14_278 (
+  onCons ok14_279 (
+  onCons ok14_280 (
+  onCons ok14_281 (
+  onCons ok14_282 (
+  onCons ok14_283 (
+  onCons ok14_284 (
+  onCons ok14_285 (
+  onCons ok14_286 (
+  onCons ok14_287 (
+  onCons ok14_288 (
+  onCons ok14_289 (
+  onCons ok14_290 (
+  onCons ok14_291 (
+  onCons ok14_292 (
+  onCons ok14_293 (
+  onCons ok14_294 (
+  onCons ok14_295 (
+  onCons ok14_296 (
+  onCons ok14_297 (
+  onCons ok14_298 (
+  onCons ok14_299 (
+  onCons ok14_300 (
+  onCons ok14_301 (
+  onCons ok14_302 (
+  onCons ok14_303 (
+  onCons ok14_304 (
+  onCons ok14_305 (
+  onCons ok14_306 (
+  onCons ok14_307 (
+  onCons ok14_308 (
+  onCons ok14_309 (
+  onCons ok14_310 (
+  onCons ok14_311 (
+  onCons ok14_312 (
+  onCons ok14_313 (
+  onCons ok14_314 (
+  onCons ok14_315 (
+  onCons ok14_316 (
+  onCons ok14_317 (
+  onCons ok14_318 (
+  onCons ok14_319 (
+  onCons ok14_320 (
+  onCons ok14_321 (
+  onCons ok14_322 (
+  onCons ok14_323 (
+  onCons ok14_324 (
+  onCons ok14_325 (
+  onCons ok14_326 (
+  onCons ok14_327 (
+  onCons ok14_328 (
+  onCons ok14_329 (
+  onCons ok14_330 (
+  onCons ok14_331 (
+  onCons ok14_332 (
+  onCons ok14_333 (
+  onCons ok14_334 (
+  onCons ok14_335 (
+  onCons ok14_336 (
+  onCons ok14_337 (
+  onCons ok14_338 (
+  onCons ok14_339 (
+  onCons ok14_340 (
+  onCons ok14_341 (
+  onCons ok14_342 (
+  onCons ok14_343 (
+  onCons ok14_344 (
+  onCons ok14_345 (
+  onCons ok14_346 (
+  onCons ok14_347 (
+  onCons ok14_348 (
+  onCons ok14_349 (
+  onCons ok14_350 (
+  onCons ok14_351 (
+  onCons ok14_352 (
+  onCons ok14_353 (
+  onCons ok14_354 (
+  onCons ok14_355 (
+  onCons ok14_356 (
+  onCons ok14_357 (
+  onCons ok14_358 (
+  onCons ok14_359 (
+  onCons ok14_360 (
+  onCons ok14_361 (
+  onCons ok14_362 (
+  onCons ok14_363 (
+  onCons ok14_364 (
+  onCons ok14_365 (
+  onCons ok14_366 (
+  onCons ok14_367 (
+  onCons ok14_368 (
+  onCons ok14_369 (
+  onCons ok14_370 (
+  onCons ok14_371 (
+  onCons ok14_372 (
+  onCons ok14_373 (
+  onCons ok14_374 (
+  onCons ok14_375 (
+  onCons ok14_376 (
+  onCons ok14_377 (
+  onCons ok14_378 (
+  onCons ok14_379 (
+  onCons ok14_380 (
+  onCons ok14_381 (
+  onCons ok14_382 (
+  onCons ok14_383 (
+  onCons ok14_384 (
+  onCons ok14_385 (
+  onCons ok14_386 (
+  onCons ok14_387 (
+  onCons ok14_388 (
+  onCons ok14_389 (
+  onCons ok14_390 (
+  onCons ok14_391 (
+  onCons ok14_392 (
+  onCons ok14_393 (
+  onCons ok14_394 (
+  onCons ok14_395 (
+  onCons ok14_396 (
+  onCons ok14_397 (
+  onCons ok14_398 (
+  onCons ok14_399 (
+  onCons ok14_400 (
+  onCons ok14_401 (
+  onCons ok14_402 (
+  onCons ok14_403 (
+  onCons ok14_404 (
+  onCons ok14_405 (
+  onCons ok14_406 (
+  onCons ok14_407 (
+  onCons ok14_408 (
+  onCons ok14_409 (
+  onCons ok14_410 (
+  onCons ok14_411 (
+  onCons ok14_412 (
+  onCons ok14_413 (
+  onCons ok14_414 (
+  onCons ok14_415 (
+  onCons ok14_416 (
+  onCons ok14_417 (
+  onCons ok14_418 (
+  onCons ok14_419 (
+  onCons ok14_420 (
+  onCons ok14_421 (
+  onCons ok14_422 (
+  onCons ok14_423 (
+  onCons ok14_424 (
+  onCons ok14_425 (
+  onCons ok14_426 (
+  onCons ok14_427 (
+  onCons ok14_428 (
+  onCons ok14_429 (
+  onCons ok14_430 (
+  onCons ok14_431 (
+  onCons ok14_432 (
+  onCons ok14_433 (
+  onCons ok14_434 (
+  onCons ok14_435 (
+  onCons ok14_436 (
+  onCons ok14_437 (
+  onCons ok14_438 (
+  onCons ok14_439 (
+  onCons ok14_440 (
+  onCons ok14_441 (
+  onCons ok14_442 (
+  onCons ok14_443 (
+  onCons ok14_444 (
+  onCons ok14_445 (
+  onCons ok14_446 (
+  onCons ok14_447 (
+  onCons ok14_448 (
+  onCons ok14_449 (
+  onCons ok14_450 (
+  onCons ok14_451 (
+  onCons ok14_452 (
+  onCons ok14_453 (
+  onCons ok14_454 (
+  onCons ok14_455 (
+  onCons ok14_456 (
+  onCons ok14_457 (
+  onCons ok14_458 (
+  onCons ok14_459 (
+  onCons ok14_460 (
+  onCons ok14_461 (
+  onCons ok14_462 (
+  onCons ok14_463 (
+  onCons ok14_464 (
+  onCons ok14_465 (
+  onCons ok14_466 (
+  onCons ok14_467 (
+  onCons ok14_468 (
+  onCons ok14_469 (
+  onCons ok14_470 (
+  onCons ok14_471 (
+  onCons ok14_472 (
+  onCons ok14_473 (
+  onCons ok14_474 (
+  onCons ok14_475 (
+  onCons ok14_476 (
+  onCons ok14_477 (
+  onCons ok14_478 (
+  onCons ok14_479 (
+  onCons ok14_480 (
+  onCons ok14_481 (
+  onCons ok14_482 (
+  onCons ok14_483 (
+  onCons ok14_484 (
+  onCons ok14_485 (
+  onCons ok14_486 (
+  onCons ok14_487 (
+  onCons ok14_488 (
+  onCons ok14_489 (
+  onCons ok14_490 (
+  onCons ok14_491 (
+  onCons ok14_492 (
+  onCons ok14_493 (
+  onCons ok14_494 (
+  onCons ok14_495 (
+  onCons ok14_496 (
+  onCons ok14_497 (
+  onCons ok14_498 (
+  onCons ok14_499 (
+  onCons ok14_500 (
+  onCons ok14_501 (
+  onCons ok14_502 (
+  onCons ok14_503 (
+  onCons ok14_504 (
+  onCons ok14_505 (
+  onCons ok14_506 (
+  onCons ok14_507 (
+  onCons ok14_508 (
+  onCons ok14_509 (
+  onCons ok14_510 (
+  onCons ok14_511 (
+  onCons ok14_512 (
+  onCons ok14_513 (
+  onCons ok14_514 (
+  onCons ok14_515 (
+  onCons ok14_516 (
+  onCons ok14_517 (
+  onCons ok14_518 (
+  onCons ok14_519 (
+  onCons ok14_520 (
+  onCons ok14_521 (
+  onCons ok14_522 (
+  onCons ok14_523 (
+  onCons ok14_524 (
+  onCons ok14_525 (
+  onCons ok14_526 (
+  onCons ok14_527 (
+  onCons ok14_528 (
+  onCons ok14_529 (
+  onCons ok14_530 (
+  onCons ok14_531 (
+  onCons ok14_532 (
+  onCons ok14_533 (
+  onCons ok14_534 (
+  onCons ok14_535 (
+  onCons ok14_536 (
+  onCons ok14_537 (
+  onCons ok14_538 (
+  onCons ok14_539 (
+  onCons ok14_540 (
+  onCons ok14_541 (
+  onCons ok14_542 (
+  onCons ok14_543 (
+  onCons ok14_544 (
+  onCons ok14_545 (
+  onCons ok14_546 (
+  onCons ok14_547 (
+  onCons ok14_548 (
+  onCons ok14_549 (
+  onCons ok14_550 (
+  onCons ok14_551 (
+  onCons ok14_552 (
+  onCons ok14_553 (
+  onCons ok14_554 (
+  onCons ok14_555 (
+  onCons ok14_556 (
+  onCons ok14_557 (
+  onCons ok14_558 (
+  onCons ok14_559 (
+  onCons ok14_560 (
+  onCons ok14_561 (
+  onCons ok14_562 (
+  onCons ok14_563 (
+  onCons ok14_564 (
+  onCons ok14_565 (
+  onCons ok14_566 (
+  onCons ok14_567 (
+  onCons ok14_568 (
+  onCons ok14_569 (
+  onCons ok14_570 (
+  onCons ok14_571 (
+  onCons ok14_572 (
+  onCons ok14_573 (
+  onCons ok14_574 (
+  onCons ok14_575 (
+  onCons ok14_576 (
+  onCons ok14_577 (
+  onCons ok14_578 (
+  onCons ok14_579 (
+  onCons ok14_580 (
+  onCons ok14_581 (
+  onCons ok14_582 (
+  onCons ok14_583 (
+  onCons ok14_584 (
+  onCons ok14_585 (
+  onCons ok14_586 (
+  onCons ok14_587 (
+  onCons ok14_588 (
+  onCons ok14_589 (
+  onCons ok14_590 (
+  onCons ok14_591 (
+  onCons ok14_592 (
+  onCons ok14_593 (
+  onCons ok14_594 (
+  onCons ok14_595 (
+  onCons ok14_596 (
+  onCons ok14_597 (
+  onCons ok14_598 (
+  onCons ok14_599 (
+  onCons ok14_600 (
+  onCons ok14_601 (
+  onCons ok14_602 (
+  onCons ok14_603 (
+  onCons ok14_604 (
+  onCons ok14_605 (
+  onCons ok14_606 (
+  onCons ok14_607 (
+  onCons ok14_608 (
+  onCons ok14_609 (
+  onCons ok14_610 (
+  onCons ok14_611 (
+  onCons ok14_612 (
+  onCons ok14_613 (
+  onCons ok14_614 (
+  onCons ok14_615 (
+  onCons ok14_616 (
+  onCons ok14_617 (
+  onCons ok14_618 (
+  onCons ok14_619 (
+  onCons ok14_620 (
+  onCons ok14_621 (
+  onCons ok14_622 (
+  onCons ok14_623 (
+  onCons ok14_624 (
+  onCons ok14_625 (
+  onCons ok14_626 (
+  onCons ok14_627 (
+  onCons ok14_628 (
+  onCons ok14_629 (
+  onCons ok14_630 (
+  onCons ok14_631 (
+  onCons ok14_632 (
+  onCons ok14_633 (
+  onCons ok14_634 (
+  onCons ok14_635 (
+  onCons ok14_636 (
+  onCons ok14_637 (
+  onCons ok14_638 (
+  onCons ok14_639 (
+  onCons ok14_640 (
+  onCons ok14_641 (
+  onCons ok14_642 (
+  onCons ok14_643 (
+  onCons ok14_644 (
+  onCons ok14_645 (
+  onCons ok14_646 (
+  onCons ok14_647 (
+  onCons ok14_648 (
+  onCons ok14_649 (
+  onCons ok14_650 (
+  onCons ok14_651 (
+  onCons ok14_652 (
+  onCons ok14_653 (
+  onCons ok14_654 (
+  onCons ok14_655 (
+  onCons ok14_656 (
+  onCons ok14_657 (
+  onCons ok14_658 (
+  onCons ok14_659 (
+  onCons ok14_660 (
+  onCons ok14_661 (
+  onCons ok14_662 (
+  onCons ok14_663 (
+  onCons ok14_664 (
+  onCons ok14_665 (
+  onCons ok14_666 (
+  onCons ok14_667 (
+  onCons ok14_668 (
+  onCons ok14_669 (
+  onCons ok14_670 (
+  onCons ok14_671 (
+  onCons ok14_672 (
+  onCons ok14_673 (
+  onCons ok14_674 (
+  onCons ok14_675 (
+  onCons ok14_676 (
+  onCons ok14_677 (
+  onCons ok14_678 (
+  onCons ok14_679 (
+  onCons ok14_680 (
+  onCons ok14_681 (
+  onCons ok14_682 (
+  onCons ok14_683 (
+  onCons ok14_684 (
+  onCons ok14_685 (
+  onCons ok14_686 (
+  onCons ok14_687 (
+  onCons ok14_688 (
+  onCons ok14_689 (
+  onCons ok14_690 (
+  onCons ok14_691 (
+  onCons ok14_692 (
+  onCons ok14_693 (
+  onCons ok14_694 (
+  onCons ok14_695 (
+  onCons ok14_696 (
+  onCons ok14_697 (
+  onCons ok14_698 (
+  onCons ok14_699 (
+  onCons ok14_700 (
+  onCons ok14_701 (
+  onCons ok14_702 (
+  onCons ok14_703 (
+  onCons ok14_704 (
+  onCons ok14_705 (
+  onCons ok14_706 (
+  onCons ok14_707 (
+  onCons ok14_708 (
+  onCons ok14_709 (
+  onCons ok14_710 (
+  onCons ok14_711 (
+  onCons ok14_712 (
+  onCons ok14_713 (
+  onCons ok14_714 (
+  onCons ok14_715 (
+  onCons ok14_716 (
+  onCons ok14_717 (
+  onCons ok14_718 (
+  onCons ok14_719 (
+  onCons ok14_720 (
+  onCons ok14_721 (
+  onCons ok14_722 (
+  onCons ok14_723 (
+  onCons ok14_724 (
+  onCons ok14_725 (
+  onCons ok14_726 (
+  onCons ok14_727 (
+  onCons ok14_728 (
+  onCons ok14_729 (
+  onCons ok14_730 (
+  onCons ok14_731 (
+  onCons ok14_732 (
+  onCons ok14_733 (
+  onCons ok14_734 (
+  onCons ok14_735 (
+  onCons ok14_736 (
+  onCons ok14_737 (
+  onCons ok14_738 (
+  onCons ok14_739 (
+  onCons ok14_740 (
+  onCons ok14_741 (
+  onCons ok14_742 (
+  onCons ok14_743 (
+  onCons ok14_744 (
+  onCons ok14_745 (
+  onCons ok14_746 (
+  onCons ok14_747 (
+  onCons ok14_748 (
+  onCons ok14_749 (
+  onCons ok14_750 (
+  onCons ok14_751 (
+  onCons ok14_752 (
+  onCons ok14_753 (
+  onCons ok14_754 (
+  onCons ok14_755 (
+  onCons ok14_756 (
+  onCons ok14_757 (
+  onCons ok14_758 (
+  onCons ok14_759 (
+  onCons ok14_760 (
+  onCons ok14_761 (
+  onCons ok14_762 (
+  onCons ok14_763 (
+  onCons ok14_764 (
+  onCons ok14_765 (
+  onCons ok14_766 (
+  onCons ok14_767 (
+  onCons ok14_768 (
+  onCons ok14_769 (
+  onCons ok14_770 (
+  onCons ok14_771 (
+  onCons ok14_772 (
+  onCons ok14_773 (
+  onCons ok14_774 (
+  onCons ok14_775 (
+  onCons ok14_776 (
+  onCons ok14_777 (
+  onCons ok14_778 (
+  onCons ok14_779 (
+  onCons ok14_780 (
+  onCons ok14_781 (
+  onCons ok14_782 (
+  onCons ok14_783 (
+  onCons ok14_784 (
+  onCons ok14_785 (
+  onCons ok14_786 (
+  onCons ok14_787 (
+  onCons ok14_788 (
+  onCons ok14_789 (
+  onCons ok14_790 (
+  onCons ok14_791 (
+  onCons ok14_792 (
+  onCons ok14_793 (
+  onCons ok14_794 (
+  onCons ok14_795 (
+  onCons ok14_796 (
+  onCons ok14_797 (
+  onCons ok14_798 (
+  onCons ok14_799 (
+  onCons ok14_800 (
+  onCons ok14_801 (
+  onCons ok14_802 (
+  onCons ok14_803 (
+  onCons ok14_804 (
+  onCons ok14_805 (
+  onCons ok14_806 (
+  onCons ok14_807 (
+  onCons ok14_808 (
+  onCons ok14_809 (
+  onCons ok14_810 (
+  onCons ok14_811 (
+  onCons ok14_812 (
+  onCons ok14_813 (
+  onCons ok14_814 (
+  onCons ok14_815 (
+  onCons ok14_816 (
+  onCons ok14_817 (
+  onCons ok14_818 (
+  onCons ok14_819 (
+  onCons ok14_820 (
+  onCons ok14_821 (
+  onCons ok14_822 (
+  onCons ok14_823 (
+  onCons ok14_824 (
+  onCons ok14_825 (
+  onCons ok14_826 (
+  onCons ok14_827 (
+  onCons ok14_828 (
+  onCons ok14_829 (
+  onCons ok14_830 (
+  onCons ok14_831 (
+  onCons ok14_832 (
+  onCons ok14_833 (
+  onCons ok14_834 (
+  onCons ok14_835 (
+  onCons ok14_836 (
+  onCons ok14_837 (
+  onCons ok14_838 (
+  onCons ok14_839 (
+  onCons ok14_840 (
+  onCons ok14_841 (
+  onCons ok14_842 (
+  onCons ok14_843 (
+  onCons ok14_844 (
+  onCons ok14_845 (
+  onCons ok14_846 (
+  onCons ok14_847 (
+  onCons ok14_848 (
+  onCons ok14_849 (
+  onCons ok14_850 (
+  onCons ok14_851 (
+  onCons ok14_852 (
+  onCons ok14_853 (
+  onCons ok14_854 (
+  onCons ok14_855 (
+  onCons ok14_856 (
+  onCons ok14_857 (
+  onCons ok14_858 (
+  onCons ok14_859 (
+  onCons ok14_860 (
+  onCons ok14_861 (
+  onCons ok14_862 (
+  onCons ok14_863 (
+  onCons ok14_864 (
+  onCons ok14_865 (
+  onCons ok14_866 (
+  onCons ok14_867 (
+  onCons ok14_868 (
+  onCons ok14_869 (
+  onCons ok14_870 (
+  onCons ok14_871 (
+  onCons ok14_872 (
+  onCons ok14_873 (
+  onCons ok14_874 (
+  onCons ok14_875 (
+  onCons ok14_876 (
+  onCons ok14_877 (
+  onCons ok14_878 (
+  onCons ok14_879 (
+  onCons ok14_880 (
+  onCons ok14_881 (
+  onCons ok14_882 (
+  onCons ok14_883 (
+  onCons ok14_884 (
+  onCons ok14_885 (
+  onCons ok14_886 (
+  onCons ok14_887 (
+  onCons ok14_888 (
+  onCons ok14_889 (
+  onCons ok14_890 (
+  onCons ok14_891 (
+  onCons ok14_892 (
+  onCons ok14_893 (
+  onCons ok14_894 (
+  onCons ok14_895 (
+  onCons ok14_896 (
+  onCons ok14_897 (
+  onCons ok14_898 (
+  onCons ok14_899 (
+  onCons ok14_900 (
+  onCons ok14_901 (
+  onCons ok14_902 (
+  onCons ok14_903 (
+  onCons ok14_904 (
+  onCons ok14_905 (
+  onCons ok14_906 (
+  onCons ok14_907 (
+  onCons ok14_908 (
+  onCons ok14_909 (
+  onCons ok14_910 (
+  onCons ok14_911 (
+  onCons ok14_912 (
+  onCons ok14_913 (
+  onCons ok14_914 (
+  onCons ok14_915 (
+  onCons ok14_916 (
+  onCons ok14_917 (
+  onCons ok14_918 (
+  onCons ok14_919 (
+  onCons ok14_920 (
+  onCons ok14_921 (
+  onCons ok14_922 (
+  onCons ok14_923 (
+  onCons ok14_924 (
+  onCons ok14_925 (
+  onCons ok14_926 (
+  onCons ok14_927 (
+  onCons ok14_928 (
+  onCons ok14_929 (
+  onCons ok14_930 (
+  onCons ok14_931 (
+  onCons ok14_932 (
+  onCons ok14_933 (
+  onCons ok14_934 (
+  onCons ok14_935 (
+  onCons ok14_936 (
+  onCons ok14_937 (
+  onCons ok14_938 (
+  onCons ok14_939 (
+  onCons ok14_940 (
+  onCons ok14_941 (
+  onCons ok14_942 (
+  onCons ok14_943 (
+  onCons ok14_944 (
+  onCons ok14_945 (
+  onCons ok14_946 (
+  onCons ok14_947 (
+  onCons ok14_948 (
+  onCons ok14_949 (
+  onCons ok14_950 (
+  onCons ok14_951 (
+  onCons ok14_952 (
+  onCons ok14_953 (
+  onCons ok14_954 (
+  onCons ok14_955 (
+  onCons ok14_956 (
+  onCons ok14_957 (
+  onCons ok14_958 (
+  onCons ok14_959 (
+  onCons ok14_960 (
+  onCons ok14_961 (
+  onCons ok14_962 (
+  onCons ok14_963 (
+  onCons ok14_964 (
+  onCons ok14_965 (
+  onCons ok14_966 (
+  onCons ok14_967 (
+  onCons ok14_968 (
+  onCons ok14_969 (
+  onCons ok14_970 (
+  onCons ok14_971 (
+  onCons ok14_972 (
+  onCons ok14_973 (
+  onCons ok14_974 (
+  onCons ok14_975 (
+  onCons ok14_976 (
+  onCons ok14_977 (
+  onCons ok14_978 (
+  onCons ok14_979 (
+  onCons ok14_980 (
+  onCons ok14_981 (
+  onCons ok14_982 (
+  onCons ok14_983 (
+  onCons ok14_984 (
+  onCons ok14_985 (
+  onCons ok14_986 (
+  onCons ok14_987 (
+  onCons ok14_988 (
+  onCons ok14_989 (
+  onCons ok14_990 (
+  onCons ok14_991 (
+  onCons ok14_992 (
+  onCons ok14_993 (
+  onCons ok14_994 (
+  onCons ok14_995 (
+  onCons ok14_996 (
+  onCons ok14_997 (
+  onCons ok14_998 (
+  onCons ok14_999 (
+  onCons ok14_1000 (
+  onCons ok14_1001 (
+  onCons ok14_1002 (
+  onCons ok14_1003 (
+  onCons ok14_1004 (
+  onCons ok14_1005 (
+  onCons ok14_1006 (
+  onCons ok14_1007 (
+  onCons ok14_1008 (
+  onCons ok14_1009 (
+  onCons ok14_1010 (
+  onCons ok14_1011 (
+  onCons ok14_1012 (
+  onCons ok14_1013 (
+  onCons ok14_1014 (
+  onCons ok14_1015 (
+  onCons ok14_1016 (
+  onCons ok14_1017 (
+  onCons ok14_1018 (
+  onCons ok14_1019 (
+  onCons ok14_1020 (
+  onCons ok14_1021 (
+  onCons ok14_1022 (
+  onCons ok14_1023 (
+  onCons ok14_1024 (
+  onCons ok14_1025 (
+  onCons ok14_1026 (
+  onCons ok14_1027 (
+  onCons ok14_1028 (
+  onCons ok14_1029 (
+  onCons ok14_1030 (
+  onCons ok14_1031 (
+  onCons ok14_1032 (
+  onCons ok14_1033 (
+  onCons ok14_1034 (
+  onCons ok14_1035 (
+  onCons ok14_1036 (
+  onCons ok14_1037 (
+  onCons ok14_1038 (
+  onCons ok14_1039 (
+  onCons ok14_1040 (
+  onCons ok14_1041 (
+  onCons ok14_1042 (
+  onCons ok14_1043 (
+  onCons ok14_1044 (
+  onCons ok14_1045 (
+  onCons ok14_1046 (
+  onCons ok14_1047 (
+  onCons ok14_1048 (
+  onCons ok14_1049 (
+  onCons ok14_1050 (
+  onCons ok14_1051 (
+  onCons ok14_1052 (
+  onCons ok14_1053 (
+  onCons ok14_1054 (
+  onCons ok14_1055 (
+  onCons ok14_1056 (
+  onCons ok14_1057 (
+  onCons ok14_1058 (
+  onCons ok14_1059 (
+  onCons ok14_1060 (
+  onCons ok14_1061 (
+  onCons ok14_1062 (
+  onCons ok14_1063 (
+  onCons ok14_1064 (
+  onCons ok14_1065 (
+  onCons ok14_1066 (
+  onCons ok14_1067 (
+  onCons ok14_1068 (
+  onCons ok14_1069 (
+  onCons ok14_1070 (
+  onCons ok14_1071 (
+  onCons ok14_1072 (
+  onCons ok14_1073 (
+  onCons ok14_1074 (
+  onCons ok14_1075 (
+  onCons ok14_1076 (
+  onCons ok14_1077 (
+  onCons ok14_1078 (
+  onCons ok14_1079 (
+  onCons ok14_1080 (
+  onCons ok14_1081 (
+  onCons ok14_1082 (
+  onCons ok14_1083 (
+  onCons ok14_1084 (
+  onCons ok14_1085 (
+  onCons ok14_1086 (
+  onCons ok14_1087 (
+  onCons ok14_1088 (
+  onCons ok14_1089 (
+  onCons ok14_1090 (
+  onCons ok14_1091 (
+  onCons ok14_1092 (
+  onCons ok14_1093 (
+  onCons ok14_1094 (
+  onCons ok14_1095 (
+  onCons ok14_1096 (
+  onCons ok14_1097 (
+  onCons ok14_1098 (
+  onCons ok14_1099 (
+  onCons ok14_1100 (
+  onCons ok14_1101 (
+  onCons ok14_1102 (
+  onCons ok14_1103 (
+  onCons ok14_1104 (
+  onCons ok14_1105 (
+  onCons ok14_1106 (
+  onCons ok14_1107 (
+  onCons ok14_1108 (
+  onCons ok14_1109 (
+  onCons ok14_1110 (
+  onCons ok14_1111 (
+  onCons ok14_1112 (
+  onCons ok14_1113 (
+  onCons ok14_1114 (
+  onCons ok14_1115 (
+  onCons ok14_1116 (
+  onCons ok14_1117 (
+  onCons ok14_1118 (
+  onCons ok14_1119 (
+  onCons ok14_1120 (
+  onCons ok14_1121 (
+  onCons ok14_1122 (
+  onCons ok14_1123 (
+  onCons ok14_1124 (
+  onCons ok14_1125 (
+  onCons ok14_1126 (
+  onCons ok14_1127 (
+  onCons ok14_1128 (
+  onCons ok14_1129 (
+  onCons ok14_1130 (
+  onCons ok14_1131 (
+  onCons ok14_1132 (
+  onCons ok14_1133 (
+  onCons ok14_1134 (
+  onCons ok14_1135 (
+  onCons ok14_1136 (
+  onCons ok14_1137 (
+  onCons ok14_1138 (
+  onCons ok14_1139 (
+  onCons ok14_1140 (
+  onCons ok14_1141 (
+  onCons ok14_1142 (
+  onCons ok14_1143 (
+  onCons ok14_1144 (
+  onCons ok14_1145 (
+  onCons ok14_1146 (
+  onCons ok14_1147 (
+  onCons ok14_1148 (
+  onCons ok14_1149 (
+  onCons ok14_1150 (
+  onCons ok14_1151 (
+  onCons ok14_1152 (
+  onCons ok14_1153 (
+  onCons ok14_1154 (
+  onCons ok14_1155 (
+  onCons ok14_1156 (
+  onCons ok14_1157 (
+  onCons ok14_1158 (
+  onCons ok14_1159 (
+  onCons ok14_1160 (
+  onCons ok14_1161 (
+  onCons ok14_1162 (
+  onCons ok14_1163 (
+  onCons ok14_1164 (
+  onCons ok14_1165 (
+  onCons ok14_1166 (
+  onCons ok14_1167 (
+  onCons ok14_1168 (
+  onCons ok14_1169 (
+  onCons ok14_1170 (
+  onCons ok14_1171 (
+  onCons ok14_1172 (
+  onCons ok14_1173 (
+  onCons ok14_1174 (
+  onCons ok14_1175 (
+  onCons ok14_1176 (
+  onCons ok14_1177 (
+  onCons ok14_1178 (
+  onCons ok14_1179 (
+  onCons ok14_1180 (
+  onCons ok14_1181 (
+  onCons ok14_1182 (
+  onCons ok14_1183 (
+  onCons ok14_1184 (
+  onCons ok14_1185 (
+  onCons ok14_1186 (
+  onCons ok14_1187 (
+  onCons ok14_1188 (
+  onCons ok14_1189 (
+  onCons ok14_1190 (
+  onCons ok14_1191 (
+  onCons ok14_1192 (
+  onCons ok14_1193 (
+  onCons ok14_1194 (
+  onCons ok14_1195 (
+  onCons ok14_1196 (
+  onCons ok14_1197 (
+  onCons ok14_1198 (
+  onCons ok14_1199 (
+  onCons ok14_1200 (
+  onCons ok14_1201 (
+  onCons ok14_1202 (
+  onCons ok14_1203 (
+  onCons ok14_1204 (
+  onCons ok14_1205 (
+  onCons ok14_1206 (
+  onCons ok14_1207 (
+  onCons ok14_1208 (
+  onCons ok14_1209 (
+  onCons ok14_1210 (
+  onCons ok14_1211 (
+  onCons ok14_1212 (
+  onCons ok14_1213 (
+  onCons ok14_1214 (
+  onCons ok14_1215 (
+  onCons ok14_1216 (
+  onCons ok14_1217 (
+  onCons ok14_1218 (
+  onCons ok14_1219 (
+  onCons ok14_1220 (
+  onCons ok14_1221 (
+  onCons ok14_1222 (
+  onCons ok14_1223 (
+  onCons ok14_1224 (
+  onCons ok14_1225 (
+  onCons ok14_1226 (
+  onCons ok14_1227 (
+  onCons ok14_1228 (
+  onCons ok14_1229 (
+  onCons ok14_1230 (
+  onCons ok14_1231 (
+  onCons ok14_1232 (
+  onCons ok14_1233 (
+  onCons ok14_1234 (
+  onCons ok14_1235 (
+  onCons ok14_1236 (
+  onCons ok14_1237 (
+  onCons ok14_1238 (
+  onCons ok14_1239 (
+  onCons ok14_1240 (
+  onCons ok14_1241 (
+  onCons ok14_1242 (
+  onCons ok14_1243 (
+  onCons ok14_1244 (
+  onCons ok14_1245 (
+  onCons ok14_1246 (
+  onCons ok14_1247 (
+  onCons ok14_1248 (
+  onCons ok14_1249 (
+  onCons ok14_1250 (
+  onCons ok14_1251 (
+  onCons ok14_1252 (
+  onCons ok14_1253 (
+  onCons ok14_1254 (
+  onCons ok14_1255 (
+  onCons ok14_1256 (
+  onCons ok14_1257 (
+  onCons ok14_1258 (
+  onCons ok14_1259 (
+  onCons ok14_1260 (
+  onCons ok14_1261 (
+  onCons ok14_1262 (
+  onCons ok14_1263 (
+  onCons ok14_1264 (
+  onCons ok14_1265 (
+  onCons ok14_1266 (
+  onCons ok14_1267 (
+  onCons ok14_1268 (
+  onCons ok14_1269 (
+  onCons ok14_1270 (
+  onCons ok14_1271 (
+  onCons ok14_1272 (
+  onCons ok14_1273 (
+  onCons ok14_1274 (
+  onCons ok14_1275 (
+  onCons ok14_1276 (
+  onCons ok14_1277 (
+  onCons ok14_1278 (
+  onCons ok14_1279 (
+  onCons ok14_1280 (
+  onCons ok14_1281 (
+  onCons ok14_1282 (
+  onCons ok14_1283 (
+  onCons ok14_1284 (
+  onCons ok14_1285 (
+  onCons ok14_1286 (
+  onCons ok14_1287 (
+  onCons ok14_1288 (
+  onCons ok14_1289 (
+  onCons ok14_1290 (
+  onCons ok14_1291 (
+  onCons ok14_1292 (
+  onCons ok14_1293 (
+  onCons ok14_1294 (
+  onCons ok14_1295 (
+  onCons ok14_1296 (
+  onCons ok14_1297 (
+  onCons ok14_1298 (
+  onCons ok14_1299 (
+  onCons ok14_1300 (
+  onCons ok14_1301 (
+  onCons ok14_1302 (
+  onCons ok14_1303 (
+  onCons ok14_1304 (
+  onCons ok14_1305 (
+  onCons ok14_1306 (
+  onCons ok14_1307 (
+  onCons ok14_1308 (
+  onCons ok14_1309 (
+  onCons ok14_1310 (
+  onCons ok14_1311 (
+  onCons ok14_1312 (
+  onCons ok14_1313 (
+  onCons ok14_1314 (
+  onCons ok14_1315 (
+  onCons ok14_1316 (
+  onCons ok14_1317 (
+  onCons ok14_1318 (
+  onCons ok14_1319 (
+  onCons ok14_1320 (
+  onCons ok14_1321 (
+  onCons ok14_1322 (
+  onCons ok14_1323 (
+  onCons ok14_1324 (
+  onCons ok14_1325 (
+  onCons ok14_1326 (
+  onCons ok14_1327 (
+  onCons ok14_1328 (
+  onCons ok14_1329 (
+  onCons ok14_1330 (
+  onCons ok14_1331 (
+  onCons ok14_1332 (
+  onCons ok14_1333 (
+  onCons ok14_1334 (
+  onCons ok14_1335 (
+  onCons ok14_1336 (
+  onCons ok14_1337 (
+  onCons ok14_1338 (
+  onCons ok14_1339 (
+  onCons ok14_1340 (
+  onCons ok14_1341 (
+  onCons ok14_1342 (
+  onCons ok14_1343 (
+  onCons ok14_1344 (
+  onCons ok14_1345 (
+  onCons ok14_1346 (
+  onCons ok14_1347 (
+  onCons ok14_1348 (
+  onCons ok14_1349 (
+  onCons ok14_1350 (
+  onCons ok14_1351 (
+  onCons ok14_1352 (
+  onCons ok14_1353 (
+  onCons ok14_1354 (
+  onCons ok14_1355 (
+  onCons ok14_1356 ((rfl : allList (lookupRow table14 14) [] = true))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem goodTargets14 : table14.layouts = true :=
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_0,good_leaves14_48⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_97,good_leaves14_146⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_195,good_leaves14_243⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_292,good_leaves14_341⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_390,good_leaves14_438⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_487,good_leaves14_536⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_585,good_leaves14_633⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_682,good_leaves14_731⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_780,good_leaves14_828⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_877,good_leaves14_926⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_975,good_leaves14_1023⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1072,good_leaves14_1121⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1170,good_leaves14_1218⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1267,good_leaves14_1316⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1365,good_leaves14_1414⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1463,good_leaves14_1512⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1561,good_leaves14_1609⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1658,good_leaves14_1707⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1756,good_leaves14_1804⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1853,good_leaves14_1902⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_1951,good_leaves14_1999⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2048,good_leaves14_2097⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2146,good_leaves14_2194⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2243,good_leaves14_2292⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2341,good_leaves14_2389⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2438,good_leaves14_2487⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2536,good_leaves14_2584⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2633,good_leaves14_2682⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2731,good_leaves14_2779⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2828,good_leaves14_2877⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_2926,good_leaves14_2975⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3024,good_leaves14_3073⟩)⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3122,good_leaves14_3170⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3219,good_leaves14_3268⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3317,good_leaves14_3365⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3414,good_leaves14_3463⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3512,good_leaves14_3560⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3609,good_leaves14_3658⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3707,good_leaves14_3755⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3804,good_leaves14_3853⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3902,good_leaves14_3950⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_3999,good_leaves14_4048⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4097,good_leaves14_4145⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4194,good_leaves14_4243⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4292,good_leaves14_4340⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4389,good_leaves14_4438⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4487,good_leaves14_4536⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4585,good_leaves14_4634⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4683,good_leaves14_4731⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4780,good_leaves14_4829⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4878,good_leaves14_4926⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_4975,good_leaves14_5024⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5073,good_leaves14_5121⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5170,good_leaves14_5219⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5268,good_leaves14_5316⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5365,good_leaves14_5414⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5463,good_leaves14_5511⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5560,good_leaves14_5609⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5658,good_leaves14_5706⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5755,good_leaves14_5804⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5853,good_leaves14_5901⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_5950,good_leaves14_5999⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨good_leaves14_6048,good_leaves14_6097⟩),(Bool.and_eq_true_iff.mpr ⟨good_leaves14_6146,good_leaves14_6195⟩)⟩)⟩)⟩)⟩)⟩)⟩)
+theorem checked14 : level 14 input14 output14 = true :=
+  lookup_level valid14 (table14.layouts_sound goodTargets14) accepted14
+theorem complete14 : Exhausts 14 (input14.map Row.g) output14 :=
+  level_sound checked14
+end T17.Maps.Layers

@@ -1,0 +1,49 @@
+import T17.MapWalkDash
+import T17.MapWalkSlice63
+
+/-! Original block 63, with 524 possible rows after exact score filtering. -/
+namespace T17.Maps.Walk
+set_option maxHeartbeats 0
+set_option maxRecDepth 24000
+set_option Elab.async false
+
+def active63 : List ℕ := [0xc5f8201000001f7400204408014306ff, 0x607f9c0259e60428446076948003a1, 0xca0980c800000030000600823980, 0xa0698000401091021000040101880510, 0xfb4040000603e0038180000000000087, 0x200015f7be8b00a830780a000001ac, 0x633d9c061e50dfa419863836150d0000, 0x4524c7486c4693a0c07fd673bb00887f, 0x40494693e37cc3b403444, 0xc6bd8601e810000000100220140000, 0xbb57100008108640003d20fccc40000, 0x4c000850021e057c2400604e29cdf404, 0x61b91c06022d807abc11583610600000, 0x208024500e04001d2498048, 0x100042004810018f2000a4c80880100a, 0x21000000000084000000050101080]
+theorem clip63_0 : secondTest 128 (rows63.getD 0 0) 316315375085156089791931282297023301375 263146255095303129828800885283354773247 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_1 : secondTest 128 (rows63.getD 1 0) 501053795401096617937652373939815329 501048724760010078287412110957740961 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_2 : secondTest 128 (rows63.getD 2 0) 4099067299866915102682914610166144 4097799649266686873281143028988288 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_3 : secondTest 128 (rows63.getD 3 0) 213308651708373187934070508720229205296 213224266663989032202285445625718244624 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_4 : secondTest 128 (rows63.getD 4 0) 334639638391015496763772989215078353071 333969832017036341485139424268959875207 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_5 : secondTest 128 (rows63.getD 5 0) 6812300289465866392054765146188284332 166155239937677036323514327456809388 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_6 : secondTest 128 (rows63.getD 6 0) 142549267772711267918698720248690705920 131913466231726761124029870294029893632 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_7 : secondTest 128 (rows63.getD 7 0) 94566801718875001471794832208310601855 91907696333514979755737823531117873279 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_8 : secondTest 128 (rows63.getD 8 0) 4858077539208062444844100 4857330446073077138732100 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_9 : secondTest 128 (rows63.getD 9 0) 5019604025574179931434019910243844096 1031918770568794305416084391462174720 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_10 : secondTest 128 (rows63.getD 10 0) 15573990211071563632079953399990456320 15563605597470082095801436419953786880 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_11 : secondTest 128 (rows63.getD 11 0) 313703261706428191774340591966558745607 101021496277838700391253723417924203524 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_12 : secondTest 128 (rows63.getD 12 0) 129896299518107279605754075647611764736 129896258893477638523794965252823580672 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_13 : secondTest 128 (rows63.getD 13 0) 170182721835966769910925441562080547144 628652143821034767447064648 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_14 : secondTest 128 (rows63.getD 14 0) 21268991664499584624075595532357079050 21268986593894765859516482096417738762 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip63_15 : secondTest 128 (rows63.getD 15 0) 11398716673132479046260477952562560 10709112270728234169482758126047360 = true := by rw [← trimTest_eq]; decide +kernel
+
+theorem trim63 : trimmed high63 kept63 active63 := by
+  intro i hi
+  have he : i < 16 := hi
+  interval_cases i
+  · exact clip63_0
+  · exact clip63_1
+  · exact clip63_2
+  · exact clip63_3
+  · exact clip63_4
+  · exact clip63_5
+  · exact clip63_6
+  · exact clip63_7
+  · exact clip63_8
+  · exact clip63_9
+  · exact clip63_10
+  · exact clip63_11
+  · exact clip63_12
+  · exact clip63_13
+  · exact clip63_14
+  · exact clip63_15
+
+end T17.Maps.Walk

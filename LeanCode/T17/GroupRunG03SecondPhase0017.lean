@@ -1,0 +1,274 @@
+import T17.GroupRunG03SecondPhase0017Part000
+import T17.GroupRunG03SecondPhase0017Part001
+import T17.GroupRunG03SecondPhase0017Part002
+
+/-! C17. A contiguous piece of the replacement forest for group 3. -/
+namespace T17.GroupRun.G03.Full.Second.Phase0017
+open Trees Grouped V34Batch
+noncomputable section
+set_option Elab.async false
+set_option maxRecDepth 60000
+set_option maxHeartbeats 0
+
+
+theorem through80 : Speed.Ties.Piece data orbit part 0 80 s0 s80 :=
+  Speed.Ties.Piece.append span0 span40
+
+theorem through120 : Speed.Ties.Piece data orbit part 0 120 s0 s120 :=
+  Speed.Ties.Piece.append through80 span80
+
+theorem through160 : Speed.Ties.Piece data orbit part 0 160 s0 s160 :=
+  Speed.Ties.Piece.append through120 span120
+
+theorem through200 : Speed.Ties.Piece data orbit part 0 200 s0 s200 :=
+  Speed.Ties.Piece.append through160 span160
+
+theorem through240 : Speed.Ties.Piece data orbit part 0 240 s0 s240 :=
+  Speed.Ties.Piece.append through200 span200
+
+theorem through280 : Speed.Ties.Piece data orbit part 0 280 s0 s280 :=
+  Speed.Ties.Piece.append through240 span240
+
+theorem through320 : Speed.Ties.Piece data orbit part 0 320 s0 s320 :=
+  Speed.Ties.Piece.append through280 span280
+
+theorem through360 : Speed.Ties.Piece data orbit part 0 360 s0 s360 :=
+  Speed.Ties.Piece.append through320 span320
+
+theorem through400 : Speed.Ties.Piece data orbit part 0 400 s0 s400 :=
+  Speed.Ties.Piece.append through360 span360
+
+theorem through440 : Speed.Ties.Piece data orbit part 0 440 s0 s440 :=
+  Speed.Ties.Piece.append through400 span400
+
+theorem through480 : Speed.Ties.Piece data orbit part 0 480 s0 s480 :=
+  Speed.Ties.Piece.append through440 span440
+
+theorem through520 : Speed.Ties.Piece data orbit part 0 520 s0 s520 :=
+  Speed.Ties.Piece.append through480 span480
+
+theorem through560 : Speed.Ties.Piece data orbit part 0 560 s0 s560 :=
+  Speed.Ties.Piece.append through520 span520
+
+theorem through600 : Speed.Ties.Piece data orbit part 0 600 s0 s600 :=
+  Speed.Ties.Piece.append through560 span560
+
+theorem through640 : Speed.Ties.Piece data orbit part 0 640 s0 s640 :=
+  Speed.Ties.Piece.append through600 span600
+
+theorem through680 : Speed.Ties.Piece data orbit part 0 680 s0 s680 :=
+  Speed.Ties.Piece.append through640 span640
+
+theorem through720 : Speed.Ties.Piece data orbit part 0 720 s0 s720 :=
+  Speed.Ties.Piece.append through680 span680
+
+theorem through760 : Speed.Ties.Piece data orbit part 0 760 s0 s760 :=
+  Speed.Ties.Piece.append through720 span720
+
+theorem through800 : Speed.Ties.Piece data orbit part 0 800 s0 s800 :=
+  Speed.Ties.Piece.append through760 span760
+
+theorem through840 : Speed.Ties.Piece data orbit part 0 840 s0 s840 :=
+  Speed.Ties.Piece.append through800 span800
+
+theorem through880 : Speed.Ties.Piece data orbit part 0 880 s0 s880 :=
+  Speed.Ties.Piece.append through840 span840
+
+theorem through920 : Speed.Ties.Piece data orbit part 0 920 s0 s920 :=
+  Speed.Ties.Piece.append through880 span880
+
+theorem through960 : Speed.Ties.Piece data orbit part 0 960 s0 s960 :=
+  Speed.Ties.Piece.append through920 span920
+
+theorem through1000 : Speed.Ties.Piece data orbit part 0 1000 s0 s1000 :=
+  Speed.Ties.Piece.append through960 span960
+
+theorem through1040 : Speed.Ties.Piece data orbit part 0 1040 s0 s1040 :=
+  Speed.Ties.Piece.append through1000 span1000
+
+theorem through1080 : Speed.Ties.Piece data orbit part 0 1080 s0 s1080 :=
+  Speed.Ties.Piece.append through1040 span1040
+
+theorem through1120 : Speed.Ties.Piece data orbit part 0 1120 s0 s1120 :=
+  Speed.Ties.Piece.append through1080 span1080
+
+theorem through1160 : Speed.Ties.Piece data orbit part 0 1160 s0 s1160 :=
+  Speed.Ties.Piece.append through1120 span1120
+
+theorem through1200 : Speed.Ties.Piece data orbit part 0 1200 s0 s1200 :=
+  Speed.Ties.Piece.append through1160 span1160
+
+theorem through1240 : Speed.Ties.Piece data orbit part 0 1240 s0 s1240 :=
+  Speed.Ties.Piece.append through1200 span1200
+
+theorem through1280 : Speed.Ties.Piece data orbit part 0 1280 s0 s1280 :=
+  Speed.Ties.Piece.append through1240 span1240
+
+theorem through1320 : Speed.Ties.Piece data orbit part 0 1320 s0 s1320 :=
+  Speed.Ties.Piece.append through1280 span1280
+
+theorem through1360 : Speed.Ties.Piece data orbit part 0 1360 s0 s1360 :=
+  Speed.Ties.Piece.append through1320 span1320
+
+theorem through1400 : Speed.Ties.Piece data orbit part 0 1400 s0 s1400 :=
+  Speed.Ties.Piece.append through1360 span1360
+
+theorem through1440 : Speed.Ties.Piece data orbit part 0 1440 s0 s1440 :=
+  Speed.Ties.Piece.append through1400 span1400
+
+theorem through1480 : Speed.Ties.Piece data orbit part 0 1480 s0 s1480 :=
+  Speed.Ties.Piece.append through1440 span1440
+
+theorem through1520 : Speed.Ties.Piece data orbit part 0 1520 s0 s1520 :=
+  Speed.Ties.Piece.append through1480 span1480
+
+theorem through1560 : Speed.Ties.Piece data orbit part 0 1560 s0 s1560 :=
+  Speed.Ties.Piece.append through1520 span1520
+
+theorem through1600 : Speed.Ties.Piece data orbit part 0 1600 s0 s1600 :=
+  Speed.Ties.Piece.append through1560 span1560
+
+theorem through1640 : Speed.Ties.Piece data orbit part 0 1640 s0 s1640 :=
+  Speed.Ties.Piece.append through1600 span1600
+
+theorem through1680 : Speed.Ties.Piece data orbit part 0 1680 s0 s1680 :=
+  Speed.Ties.Piece.append through1640 span1640
+
+theorem through1720 : Speed.Ties.Piece data orbit part 0 1720 s0 s1720 :=
+  Speed.Ties.Piece.append through1680 span1680
+
+theorem through1760 : Speed.Ties.Piece data orbit part 0 1760 s0 s1760 :=
+  Speed.Ties.Piece.append through1720 span1720
+
+theorem through1800 : Speed.Ties.Piece data orbit part 0 1800 s0 s1800 :=
+  Speed.Ties.Piece.append through1760 span1760
+
+theorem through1840 : Speed.Ties.Piece data orbit part 0 1840 s0 s1840 :=
+  Speed.Ties.Piece.append through1800 span1800
+
+theorem through1880 : Speed.Ties.Piece data orbit part 0 1880 s0 s1880 :=
+  Speed.Ties.Piece.append through1840 span1840
+
+theorem through1920 : Speed.Ties.Piece data orbit part 0 1920 s0 s1920 :=
+  Speed.Ties.Piece.append through1880 span1880
+
+theorem through1960 : Speed.Ties.Piece data orbit part 0 1960 s0 s1960 :=
+  Speed.Ties.Piece.append through1920 span1920
+
+theorem through2000 : Speed.Ties.Piece data orbit part 0 2000 s0 s2000 :=
+  Speed.Ties.Piece.append through1960 span1960
+
+theorem through2040 : Speed.Ties.Piece data orbit part 0 2040 s0 s2040 :=
+  Speed.Ties.Piece.append through2000 span2000
+
+theorem through2080 : Speed.Ties.Piece data orbit part 0 2080 s0 s2080 :=
+  Speed.Ties.Piece.append through2040 span2040
+
+theorem through2120 : Speed.Ties.Piece data orbit part 0 2120 s0 s2120 :=
+  Speed.Ties.Piece.append through2080 span2080
+
+theorem through2160 : Speed.Ties.Piece data orbit part 0 2160 s0 s2160 :=
+  Speed.Ties.Piece.append through2120 span2120
+
+theorem through2200 : Speed.Ties.Piece data orbit part 0 2200 s0 s2200 :=
+  Speed.Ties.Piece.append through2160 span2160
+
+theorem through2240 : Speed.Ties.Piece data orbit part 0 2240 s0 s2240 :=
+  Speed.Ties.Piece.append through2200 span2200
+
+theorem through2280 : Speed.Ties.Piece data orbit part 0 2280 s0 s2280 :=
+  Speed.Ties.Piece.append through2240 span2240
+
+theorem through2320 : Speed.Ties.Piece data orbit part 0 2320 s0 s2320 :=
+  Speed.Ties.Piece.append through2280 span2280
+
+theorem through2360 : Speed.Ties.Piece data orbit part 0 2360 s0 s2360 :=
+  Speed.Ties.Piece.append through2320 span2320
+
+theorem through2400 : Speed.Ties.Piece data orbit part 0 2400 s0 s2400 :=
+  Speed.Ties.Piece.append through2360 span2360
+
+theorem through2440 : Speed.Ties.Piece data orbit part 0 2440 s0 s2440 :=
+  Speed.Ties.Piece.append through2400 span2400
+
+theorem through2480 : Speed.Ties.Piece data orbit part 0 2480 s0 s2480 :=
+  Speed.Ties.Piece.append through2440 span2440
+
+theorem through2520 : Speed.Ties.Piece data orbit part 0 2520 s0 s2520 :=
+  Speed.Ties.Piece.append through2480 span2480
+
+theorem through2560 : Speed.Ties.Piece data orbit part 0 2560 s0 s2560 :=
+  Speed.Ties.Piece.append through2520 span2520
+
+theorem through2600 : Speed.Ties.Piece data orbit part 0 2600 s0 s2600 :=
+  Speed.Ties.Piece.append through2560 span2560
+
+theorem through2640 : Speed.Ties.Piece data orbit part 0 2640 s0 s2640 :=
+  Speed.Ties.Piece.append through2600 span2600
+
+theorem through2680 : Speed.Ties.Piece data orbit part 0 2680 s0 s2680 :=
+  Speed.Ties.Piece.append through2640 span2640
+
+theorem through2720 : Speed.Ties.Piece data orbit part 0 2720 s0 s2720 :=
+  Speed.Ties.Piece.append through2680 span2680
+
+theorem through2760 : Speed.Ties.Piece data orbit part 0 2760 s0 s2760 :=
+  Speed.Ties.Piece.append through2720 span2720
+
+theorem through2800 : Speed.Ties.Piece data orbit part 0 2800 s0 s2800 :=
+  Speed.Ties.Piece.append through2760 span2760
+
+theorem through2840 : Speed.Ties.Piece data orbit part 0 2840 s0 s2840 :=
+  Speed.Ties.Piece.append through2800 span2800
+
+theorem through2880 : Speed.Ties.Piece data orbit part 0 2880 s0 s2880 :=
+  Speed.Ties.Piece.append through2840 span2840
+
+theorem through2920 : Speed.Ties.Piece data orbit part 0 2920 s0 s2920 :=
+  Speed.Ties.Piece.append through2880 span2880
+
+theorem through2960 : Speed.Ties.Piece data orbit part 0 2960 s0 s2960 :=
+  Speed.Ties.Piece.append through2920 span2920
+
+theorem through3000 : Speed.Ties.Piece data orbit part 0 3000 s0 s3000 :=
+  Speed.Ties.Piece.append through2960 span2960
+
+theorem through3040 : Speed.Ties.Piece data orbit part 0 3040 s0 s3040 :=
+  Speed.Ties.Piece.append through3000 span3000
+
+theorem through3080 : Speed.Ties.Piece data orbit part 0 3080 s0 s3080 :=
+  Speed.Ties.Piece.append through3040 span3040
+
+theorem through3120 : Speed.Ties.Piece data orbit part 0 3120 s0 s3120 :=
+  Speed.Ties.Piece.append through3080 span3080
+
+theorem through3160 : Speed.Ties.Piece data orbit part 0 3160 s0 s3160 :=
+  Speed.Ties.Piece.append through3120 span3120
+
+theorem through3200 : Speed.Ties.Piece data orbit part 0 3200 s0 s3200 :=
+  Speed.Ties.Piece.append through3160 span3160
+
+theorem through3240 : Speed.Ties.Piece data orbit part 0 3240 s0 s3240 :=
+  Speed.Ties.Piece.append through3200 span3200
+
+theorem through3280 : Speed.Ties.Piece data orbit part 0 3280 s0 s3280 :=
+  Speed.Ties.Piece.append through3240 span3240
+
+theorem through3320 : Speed.Ties.Piece data orbit part 0 3320 s0 s3320 :=
+  Speed.Ties.Piece.append through3280 span3280
+
+theorem through3360 : Speed.Ties.Piece data orbit part 0 3360 s0 s3360 :=
+  Speed.Ties.Piece.append through3320 span3320
+
+theorem through3400 : Speed.Ties.Piece data orbit part 0 3400 s0 s3400 :=
+  Speed.Ties.Piece.append through3360 span3360
+
+theorem through3439 : Speed.Ties.Piece data orbit part 0 3439 s0 s3439 :=
+  Speed.Ties.Piece.append through3400 span3400
+
+theorem checked : Speed.Ties.Piece data orbit part 0 part.n s0 s3439 := through3439
+#print axioms checked
+
+
+end
+end T17.GroupRun.G03.Full.Second.Phase0017

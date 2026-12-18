@@ -1,11 +1,21 @@
-__pycache__/
-*.py[cod]
-*.o
-*.so
+# Lean build output and downloaded dependencies
+.lake/
+
+# LaTeX build output
 *.aux
-*.out
-*.toc
-*.fls
+*.bbl
+*.blg
 *.fdb_latexmk
-/AnalyticArguments/*.log
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local files
+__pycache__/
+*.pyc
 .DS_Store
+
+# The data modules of the certificates are unpacked from Certificates/**/*.lean.xz into
+# LeanCode/T17 by Certificates/unpack.py. The file LeanCode/T17/.gitignore lists them.

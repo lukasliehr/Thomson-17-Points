@@ -1,0 +1,49 @@
+import T17.MapWalkDash
+import T17.MapWalkSlice58
+
+/-! Original block 58, with 425 possible rows after exact score filtering. -/
+namespace T17.Maps.Walk
+set_option maxHeartbeats 0
+set_option maxRecDepth 24000
+set_option Elab.async false
+
+def active58 : List ℕ := [0x101e8104010180340560011c5c83d0d, 0xa097d23481002c010002031a0000000, 0xb4159028b180000824b218000080fd33, 0xce978026c000000a0001917f305972f4, 0x48200402a8, 0xa128000000000000000450505100e000, 0x640000ef02d10006c008ed103e002422, 0x400000000000000000451ffe23082180, 0x312a84000000000001018048, 0x27d87fbf8000140018082602380e1800, 0x1b00039c080a13803338632258403478, 0x21278d000000000000000000000000cc, 0xb9406021401c0111000004811b00422, 0x2838f00802363a0, 0x26a8914e00000004621c2804000000, 0xf00200001b4480b00808000090018005]
+theorem clip58_0 : secondTest 128 (rows58.getD 0 0) 1671434335779320910503657653098069261 1339127099148594954751727316163378445 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_1 : secondTest 128 (rows58.getD 1 0) 14670776721851726868348269565810049024 13341548726064393143661118058836000768 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_2 : secondTest 128 (rows58.getD 2 0) 239414646540788452156861258463774309815 239373001366357104307505868027151318323 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_3 : secondTest 128 (rows58.getD 3 0) 339782611418398211212711706095213607926 274607603175851993816117588548986172148 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_4 : secondTest 128 (rows58.getD 4 0) 5316912062367826005879566352746218156 309774779048 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_5 : secondTest 128 (rows58.getD 5 0) 214213399195712848642745442756712259584 214213399195712848642655370764097740800 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_6 : secondTest 128 (rows58.getD 6 0) 135581275774114507048122856429561330722 132922818514894063840017573471370355746 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_7 : secondTest 128 (rows58.getD 7 0) 85071889804449307421759656585016648064 85070591730234615865863108807704977792 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_8 : secondTest 128 (rows58.getD 8 0) 15370944001887997077561114696 15216163718045461586037014600 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_9 : secondTest 128 (rows58.getD 9 0) 85039432838867021542573111781018703872 52964018995268121503836886263225260032 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_10 : secondTest 128 (rows58.getD 10 0) 41247684524191878177648997991475854972 35889229095502953175254858755597153400 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_11 : secondTest 128 (rows58.getD 11 0) 44152960007875754210924586849789804764 44069883258139196968868098908522283212 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_12 : secondTest 128 (rows58.getD 12 0) 36668284533374887993537048372371785251 15390089747802992160874408033158956066 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_13 : secondTest 128 (rows58.getD 13 0) 182324379087758240 181145642337526688 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_14 : secondTest 128 (rows58.getD 14 0) 16151583891441264964414645508090363904 200726237661132265225094305192869888 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip58_15 : secondTest 128 (rows58.getD 15 0) 324342015573685123981368489215927615527 319025103590535789083196343941391810565 = true := by rw [← trimTest_eq]; decide +kernel
+
+theorem trim58 : trimmed high58 kept58 active58 := by
+  intro i hi
+  have he : i < 16 := hi
+  interval_cases i
+  · exact clip58_0
+  · exact clip58_1
+  · exact clip58_2
+  · exact clip58_3
+  · exact clip58_4
+  · exact clip58_5
+  · exact clip58_6
+  · exact clip58_7
+  · exact clip58_8
+  · exact clip58_9
+  · exact clip58_10
+  · exact clip58_11
+  · exact clip58_12
+  · exact clip58_13
+  · exact clip58_14
+  · exact clip58_15
+
+end T17.Maps.Walk

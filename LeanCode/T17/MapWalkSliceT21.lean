@@ -1,0 +1,49 @@
+import T17.MapWalkDash
+import T17.MapWalkSlice21
+
+/-! Original block 21, with 523 possible rows after exact score filtering. -/
+namespace T17.Maps.Walk
+set_option maxHeartbeats 0
+set_option maxRecDepth 24000
+set_option Elab.async false
+
+def active21 : List ℕ := [0x47fc7d0f379bf248cec0ff01e85e7016, 0x3ff380000010c44f1d8319f63e2f3070, 0x314070ef0104076307f81e20fdf005ae, 0x74100f3e404367d8e2fccad8147fc1e2, 0x7f028058838c5f30000001298c8001, 0x20000090889b1c41810661f404c2680, 0x8b034761f434007602481e83d40564c0, 0x21139893367c79, 0x80000000000000000000000000000000, 0x5533b8155b0f38000000000000000000, 0xf307cbe400000a006419567ec008472, 0xd1018018800000404000007800000000, 0x80000002820000008669852b198, 0xc1000000004008410000000, 0x1438204810000100002001002c3e0000, 0x40000000810200840421]
+theorem clip21_0 : secondTest 128 (rows21.getD 0 0) 138221521981155452987826623539599798303 95686183015912900909294905678609936406 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_1 : secondTest 128 (rows21.getD 1 0) 85005688059137357201070117736550446707 85005688019523200376850850988583497840 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_2 : secondTest 128 (rows21.getD 2 0) 68127821537782196127864700924383463406 65466769358127912233243753717678736814 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_3 : secondTest 128 (rows21.getD 3 0) 324416314963649323661171702985958343142 154273833428965458221424287966201627106 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_4 : secondTest 128 (rows21.getD 4 0) 194726765533380584057125548380859957249 659472434451645271854368643156312065 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_5 : secondTest 128 (rows21.getD 5 0) 2658456708503879627245141915249419972 2658456707265636766207921724410570368 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_6 : secondTest 128 (rows21.getD 6 0) 184780851931408765558055743863728334016 184779716116469742684663992818164131008 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_7 : secondTest 128 (rows21.getD 7 0) 10384593717069655284385611962023033 9310220257229945 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_8 : secondTest 128 (rows21.getD 8 0) 170141183460778716741508648784608886784 170141183460469231731687303715884105728 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_9 : secondTest 128 (rows21.getD 9 0) 115911376428412976092173331445862899728 113252920436843144346347412586986733568 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_10 : secondTest 128 (rows21.getD 10 0) 20190180278038729950165728833390543986 20190180277932183917579223863719396466 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_11 : secondTest 128 (rows21.getD 11 0) 278066158611693883538542629064242364416 277816441505425202463018049636147396608 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_12 : secondTest 128 (rows21.getD 12 0) 162259470455093599339786745852376 162259277018698318525959259730328 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_13 : secondTest 128 (rows21.getD 13 0) 324522286821357697884515161079808 3733162930971101358603632640 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_14 : secondTest 128 (rows21.getD 14 0) 27230357569373124815206611720827961472 26875983286263050565276734315999133696 = true := by rw [← trimTest_eq]; decide +kernel
+theorem clip21_15 : secondTest 128 (rows21.getD 15 0) 5105476661894446561505910785137 302231455045502892246049 = true := by rw [← trimTest_eq]; decide +kernel
+
+theorem trim21 : trimmed high21 kept21 active21 := by
+  intro i hi
+  have he : i < 16 := hi
+  interval_cases i
+  · exact clip21_0
+  · exact clip21_1
+  · exact clip21_2
+  · exact clip21_3
+  · exact clip21_4
+  · exact clip21_5
+  · exact clip21_6
+  · exact clip21_7
+  · exact clip21_8
+  · exact clip21_9
+  · exact clip21_10
+  · exact clip21_11
+  · exact clip21_12
+  · exact clip21_13
+  · exact clip21_14
+  · exact clip21_15
+
+end T17.Maps.Walk

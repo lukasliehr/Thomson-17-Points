@@ -1,0 +1,68 @@
+import T17.GroupRunG13FullPhase0002Part000
+
+/-! C17. A contiguous piece of the replacement forest for group 13. -/
+namespace T17.GroupRun.G13.Full.Phase0002
+open Trees Grouped V34Batch
+noncomputable section
+set_option Elab.async false
+set_option maxRecDepth 60000
+set_option maxHeartbeats 0
+
+
+theorem through80 : Speed.Ties.Piece data orbit part 0 80 s0 s80 :=
+  Speed.Ties.Piece.append span0 span40
+
+theorem through120 : Speed.Ties.Piece data orbit part 0 120 s0 s120 :=
+  Speed.Ties.Piece.append through80 span80
+
+theorem through160 : Speed.Ties.Piece data orbit part 0 160 s0 s160 :=
+  Speed.Ties.Piece.append through120 span120
+
+theorem through200 : Speed.Ties.Piece data orbit part 0 200 s0 s200 :=
+  Speed.Ties.Piece.append through160 span160
+
+theorem through240 : Speed.Ties.Piece data orbit part 0 240 s0 s240 :=
+  Speed.Ties.Piece.append through200 span200
+
+theorem through280 : Speed.Ties.Piece data orbit part 0 280 s0 s280 :=
+  Speed.Ties.Piece.append through240 span240
+
+theorem through320 : Speed.Ties.Piece data orbit part 0 320 s0 s320 :=
+  Speed.Ties.Piece.append through280 span280
+
+theorem through360 : Speed.Ties.Piece data orbit part 0 360 s0 s360 :=
+  Speed.Ties.Piece.append through320 span320
+
+theorem through400 : Speed.Ties.Piece data orbit part 0 400 s0 s400 :=
+  Speed.Ties.Piece.append through360 span360
+
+theorem through440 : Speed.Ties.Piece data orbit part 0 440 s0 s440 :=
+  Speed.Ties.Piece.append through400 span400
+
+theorem through480 : Speed.Ties.Piece data orbit part 0 480 s0 s480 :=
+  Speed.Ties.Piece.append through440 span440
+
+theorem through520 : Speed.Ties.Piece data orbit part 0 520 s0 s520 :=
+  Speed.Ties.Piece.append through480 span480
+
+theorem through560 : Speed.Ties.Piece data orbit part 0 560 s0 s560 :=
+  Speed.Ties.Piece.append through520 span520
+
+theorem through600 : Speed.Ties.Piece data orbit part 0 600 s0 s600 :=
+  Speed.Ties.Piece.append through560 span560
+
+theorem through640 : Speed.Ties.Piece data orbit part 0 640 s0 s640 :=
+  Speed.Ties.Piece.append through600 span600
+
+theorem through680 : Speed.Ties.Piece data orbit part 0 680 s0 s680 :=
+  Speed.Ties.Piece.append through640 span640
+
+theorem through685 : Speed.Ties.Piece data orbit part 0 685 s0 s685 :=
+  Speed.Ties.Piece.append through680 span680
+
+theorem checked : Speed.Ties.Piece data orbit part 0 part.n s0 s685 := through685
+#print axioms checked
+
+
+end
+end T17.GroupRun.G13.Full.Phase0002

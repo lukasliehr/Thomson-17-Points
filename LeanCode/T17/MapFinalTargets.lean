@@ -1,0 +1,90 @@
+import T17.MapBook16
+import T17.MapExact16_000
+import T17.MapExact16_001
+import T17.MapExact16_002
+import T17.MapExact16_003
+import T17.MapExact16_004
+import T17.MapExact16_005
+import T17.MapExact16_006
+import T17.MapExact16_007
+import T17.MapExact16_008
+import T17.MapExact16_009
+import T17.MapExact16_010
+import T17.MapExact16_011
+import T17.MapExact16_012
+import T17.MapExact16_013
+import T17.MapExact16_014
+import T17.MapExact16_015
+import T17.MapExact16_016
+import T17.MapExact16_017
+import T17.MapExact16_018
+import T17.MapExact16_019
+import T17.MapExact16_020
+import T17.MapExact16_021
+import T17.MapExact16_022
+import T17.MapExact16_023
+import T17.MapExact16_024
+import T17.MapExact16_025
+import T17.MapExact16_026
+import T17.MapExact16_027
+import T17.MapExact16_028
+import T17.MapExact16_029
+import T17.MapExact16_030
+import T17.MapExact16_031
+import T17.MapExact16_032
+import T17.MapExact16_033
+import T17.MapExact16_034
+import T17.MapExact16_035
+import T17.MapExact16_036
+import T17.MapExact16_037
+import T17.MapExact16_038
+import T17.MapExact16_039
+import T17.MapExact16_040
+import T17.MapExact16_041
+import T17.MapExact16_042
+import T17.MapExact16_043
+import T17.MapExact16_044
+import T17.MapExact16_045
+import T17.MapExact16_046
+import T17.MapExact16_047
+import T17.MapExact16_048
+import T17.MapExact16_049
+import T17.MapExact16_050
+import T17.MapExact16_051
+import T17.MapExact16_052
+import T17.MapExact16_053
+import T17.MapExact16_054
+import T17.MapExact16_055
+import T17.MapExact16_056
+import T17.MapExact16_057
+import T17.MapExact16_058
+import T17.MapExact16_059
+import T17.MapExact16_060
+import T17.MapExact16_061
+import T17.MapExact16_062
+import T17.MapExact16_063
+import T17.MapExact16_064
+import T17.MapExact16_065
+import T17.MapExact16_066
+import T17.MapExact16_067
+import T17.MapExact16_068
+import T17.MapExact16_069
+import T17.MapExact16_070
+import T17.MapExact16_071
+import T17.MapExact16_072
+import T17.MapExact16_073
+import T17.MapExact16_074
+import T17.MapExact16_075
+import T17.MapExact16_076
+noncomputable section
+open CAP.Enum
+namespace T17.Maps.Layers
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 35000
+theorem compact16 : table16.compact = true := (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_0,covered16_1⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_2,covered16_3⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_4,covered16_5⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_6,(Bool.and_eq_true_iff.mpr ⟨covered16_7,covered16_8⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_9,covered16_10⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_11,(Bool.and_eq_true_iff.mpr ⟨covered16_12,covered16_13⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_14,covered16_15⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_16,(Bool.and_eq_true_iff.mpr ⟨covered16_17,covered16_18⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_19,covered16_20⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_21,covered16_22⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_23,covered16_24⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_25,(Bool.and_eq_true_iff.mpr ⟨covered16_26,covered16_27⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_28,covered16_29⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_30,(Bool.and_eq_true_iff.mpr ⟨covered16_31,covered16_32⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_33,covered16_34⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_35,(Bool.and_eq_true_iff.mpr ⟨covered16_36,covered16_37⟩)⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_38,covered16_39⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_40,covered16_41⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_42,covered16_43⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_44,(Bool.and_eq_true_iff.mpr ⟨covered16_45,covered16_46⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_47,covered16_48⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_49,(Bool.and_eq_true_iff.mpr ⟨covered16_50,covered16_51⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_52,covered16_53⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_54,(Bool.and_eq_true_iff.mpr ⟨covered16_55,covered16_56⟩)⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_57,covered16_58⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_59,(Bool.and_eq_true_iff.mpr ⟨covered16_60,covered16_61⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_62,covered16_63⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_64,(Bool.and_eq_true_iff.mpr ⟨covered16_65,covered16_66⟩)⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_67,covered16_68⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_69,(Bool.and_eq_true_iff.mpr ⟨covered16_70,covered16_71⟩)⟩)⟩),(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨covered16_72,covered16_73⟩),(Bool.and_eq_true_iff.mpr ⟨covered16_74,(Bool.and_eq_true_iff.mpr ⟨covered16_75,covered16_76⟩)⟩)⟩)⟩)⟩)⟩)⟩)
+theorem rooted16 : table16.inRoots := (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_0 rooted16_1) (Bank.branchRoots rooted16_2 rooted16_3)) (Bank.branchRoots (Bank.branchRoots rooted16_4 rooted16_5) (Bank.branchRoots rooted16_6 (Bank.branchRoots rooted16_7 rooted16_8)))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_9 rooted16_10) (Bank.branchRoots rooted16_11 (Bank.branchRoots rooted16_12 rooted16_13))) (Bank.branchRoots (Bank.branchRoots rooted16_14 rooted16_15) (Bank.branchRoots rooted16_16 (Bank.branchRoots rooted16_17 rooted16_18))))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_19 rooted16_20) (Bank.branchRoots rooted16_21 rooted16_22)) (Bank.branchRoots (Bank.branchRoots rooted16_23 rooted16_24) (Bank.branchRoots rooted16_25 (Bank.branchRoots rooted16_26 rooted16_27)))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_28 rooted16_29) (Bank.branchRoots rooted16_30 (Bank.branchRoots rooted16_31 rooted16_32))) (Bank.branchRoots (Bank.branchRoots rooted16_33 rooted16_34) (Bank.branchRoots rooted16_35 (Bank.branchRoots rooted16_36 rooted16_37)))))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_38 rooted16_39) (Bank.branchRoots rooted16_40 rooted16_41)) (Bank.branchRoots (Bank.branchRoots rooted16_42 rooted16_43) (Bank.branchRoots rooted16_44 (Bank.branchRoots rooted16_45 rooted16_46)))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_47 rooted16_48) (Bank.branchRoots rooted16_49 (Bank.branchRoots rooted16_50 rooted16_51))) (Bank.branchRoots (Bank.branchRoots rooted16_52 rooted16_53) (Bank.branchRoots rooted16_54 (Bank.branchRoots rooted16_55 rooted16_56))))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_57 rooted16_58) (Bank.branchRoots rooted16_59 (Bank.branchRoots rooted16_60 rooted16_61))) (Bank.branchRoots (Bank.branchRoots rooted16_62 rooted16_63) (Bank.branchRoots rooted16_64 (Bank.branchRoots rooted16_65 rooted16_66)))) (Bank.branchRoots (Bank.branchRoots (Bank.branchRoots rooted16_67 rooted16_68) (Bank.branchRoots rooted16_69 (Bank.branchRoots rooted16_70 rooted16_71))) (Bank.branchRoots (Bank.branchRoots rooted16_72 rooted16_73) (Bank.branchRoots rooted16_74 (Bank.branchRoots rooted16_75 rooted16_76)))))))
+
+theorem endpoints : ∀ g ∈ output16, ∃ t, Root t ∧ Iso g t := Bank.endpoints rooted16
+theorem goodTargets16 : table16.layouts = true := table16.compact_sound compact16
+end T17.Maps.Layers
+#print axioms T17.Maps.Layers.endpoints

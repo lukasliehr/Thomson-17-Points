@@ -1,0 +1,45 @@
+import T17.RankFiltered
+import T17.RankFilteredKeys6
+import T17.ScreenKeys6
+import T17.RankPrefix6N1112
+namespace T17.Rank.Filtered.D6.Prior6P1112N400Q409
+open T17.Screen5 T17.Rank.Fast
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+set_option Elab.async false
+private def picks : Input := [
+  (43,hex% "17ef5db76acd6a94e951a13e74d972a3c6870a0c07af1cb86ed9ab466c17ae58ad529509d323"),
+  (31,hex% "17eedc76e9b3364c582f5ab159e3a70d9a305ca93244460b1420385"),
+  (17,hex% "5ebb72d5997221c27ae5ab0524888e"),
+  (18,hex% "2ad4a715eba72cd6ac4878e941a28486"),
+  (50,hex% "2fdebb72ddaaf5a9d2a33e74d95264478d162438501fbd78edd3970d9ab466c98b05eb96ac56a94a83c6870a"),
+  (51,hex% "17ef5db96aacd97263c5890df3960bd72d56a13a64a911a24280f9c3260b94224078d182c5090e182840608080"),
+  (35,hex% "146549911e345890e1417aed92950890a03e78e9c3668c911e3868b1420281"),
+  (61,hex% "5fbd76e5bb562bd6a94a8d09f3a64a8f162417cf1db968cd7ae58a94a84e992a4448501f3c74e1b345cb15284c8901c3460b1420203"),
+  (10,hex% "1c9f34583040608080"),
+  (1,hex% "5e"),
+  (5,hex% "2e4c48886"),
+  (0,0),
+  (4,hex% "9af5588"),
+  (1,hex% "4d"),
+  (1,hex% "45"),
+  (7,hex% "17aedc9520e84"),
+  (57,hex% "5e95263c68b121c28301fbe7af1dba72e1bb66ad19305ab15aa52a13224280f9e3a70d9a305ca94264888e1a3058a1220385"),
+  (14,hex% "2f5db566bd6ab162412430581"),
+  (27,hex% "17eedbb34684e992a4c88f1a13964c17ac52a12162618283"),
+  (43,hex% "17ef5db96acd8af5aad4a73e5c88ef9eb768cd93160bd72c52a13a54480e19203c70a121c303"),
+  (48,hex% "b566bd3a5427ce9b2e549911e345890e14180fdf3d78c98b0589d324468909e3a64c1422404880a0c101"),
+  (42,hex% "2fdebb72ddab362bd4a74a8d09f3a6cc972a4c78d01cb86acd72b3c74d182e4c88e1014100"),
+  (35,hex% "1693a6488d1213e78e9c3668c982e50992223c70d182c509101c3040608080"),
+  (5,hex% "50763c482"),
+  (3,hex% "2c486"),
+  (2,hex% "2b53"),
+  (19,hex% "172dd5a51a13b6acd8b0343c70c1620300"),
+  (58,hex% "2fdebb72ddab362bd6ab529d2a34274d992e549911e24180fdf3d76e9cb364c57ac569d3213e78e9c3460a94244480e1a3058a"),
+  (51,hex% "17ef5db96acd8af5aad4a74a8d09d3664b8f1a2c17ef9ebc74e5bb568cd41c3668c172c5088e182c4040608080"),
+  (80,hex% "bd76e5bb566c57ad56a53a5427ce9b32549911e345890e14180fdf3d78e9bb66acd8b05eb96ac56a94a84e95222427cf1d386cd193058a11203c70c16284880e182840608080"),
+  (45,hex% "4d992e549911e2c47ad19af5c9d32548890a03e74e1a3260b962a5098f1c3460a121c305080c100")]
+theorem used : Slice before (keysOf Keys6.after) 400 409 :=
+  T17.Rank.Filtered.prior (src := Keys6.before.take 1112) (out := keysOf Keys6.after)
+    T17.Rank.Fast.Prefix6N1112.rank before 400 409 1078 31 picks (by decide +kernel)
+end T17.Rank.Filtered.D6.Prior6P1112N400Q409
